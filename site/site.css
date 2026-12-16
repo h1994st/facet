@@ -84,6 +84,67 @@
   box-shadow: 0 0 0 1.5px var(--f-fg-2);
 }
 
+/* Mineral palettes: each swatch shows the palette's three pigments as diagonal bands. */
+.site-palettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+.site-palette {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--f-r-xs);
+  background: none;
+  cursor: pointer;
+}
+
+.site-palette::before {
+  content: "";
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--p1) 0 38%, var(--p2) 38% 66%, var(--p3) 66% 100%);
+}
+
+.site-palette[aria-pressed="true"] {
+  box-shadow: 0 0 0 1.5px var(--f-fg-2);
+}
+
+[data-v="azurite"].site-palette {
+  --p1: oklch(0.454 0.067 241);
+  --p2: oklch(0.533 0.119 33);
+  --p3: oklch(0.729 0.084 77);
+}
+
+[data-v="malachite"].site-palette {
+  --p1: oklch(0.593 0.046 164);
+  --p2: oklch(0.73 0.085 80);
+  --p3: oklch(0.476 0.053 46);
+}
+
+[data-v="turquoise"].site-palette {
+  --p1: oklch(0.687 0.055 187);
+  --p2: oklch(0.637 0.086 34);
+  --p3: oklch(0.833 0.051 69);
+}
+
+[data-v="vermilion"].site-palette {
+  --p1: oklch(0.549 0.14 33);
+  --p2: oklch(0.698 0.091 78);
+  --p3: oklch(0.351 0.021 52);
+}
+
+[data-v="celadon"].site-palette {
+  --p1: oklch(0.607 0.029 228);
+  --p2: oklch(0.729 0.028 156);
+  --p3: oklch(0.821 0.05 82);
+}
+
 /* Fixed navs start below the toolbar and settle at the top once it scrolls away. */
 .f-nav--fixed {
   top: calc(var(--site-bar-offset, 0px) + var(--f-space-3));

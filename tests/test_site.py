@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -50,6 +51,7 @@ def test_page(page_factory, site_url, path):
 
     assert page.locator("header.site-bar").count() == 1
     assert page.locator(".site-bar .site-dot").count() == len(ACCENTS)
+    assert page.locator('.site-bar button[data-k="palette"]').count() == len(PALETTES)
     current = page.locator('.site-bar a[aria-current="page"]')
     expected = 1 if path in LINKED or path.startswith("layouts/") else 0
     assert current.count() == expected, path
@@ -120,6 +122,34 @@ def test_every_accent_is_readable(page_factory, site_url, theme):
         assert contrast(page, "main a") >= 4.5, accent
 
 
+PALETTES = ["azurite", "malachite", "turquoise", "vermilion", "celadon"]
+ROOT_STATE = "[document.documentElement.dataset.accent, document.documentElement.dataset.palette]"
+
+
+def test_palette_and_accent_are_exclusive(page_factory, site_url):
+    page = page_factory()
+    page.goto(f"{site_url}/index.html")
+    pick(page, "accent", "rose")
+    pick(page, "palette", "vermilion")
+    assert page.evaluate(ROOT_STATE) == [None, "vermilion"]
+    saved = page.evaluate("JSON.parse(localStorage.getItem('facet-site'))")
+    assert (saved["accent"], saved["palette"]) == ("", "vermilion")
+    pick(page, "accent", "teal")
+    assert page.evaluate(ROOT_STATE) == ["teal", None]
+
+
+@pytest.mark.parametrize(
+    "query, saved",
+    [("palette=celadon&accent=rose", None), ("", {"accent": "rose", "palette": "celadon"})],
+)
+def test_palette_wins_over_accent(page_factory, site_url, query, saved):
+    page = page_factory()
+    if saved:
+        page.add_init_script(f"localStorage.setItem('facet-site', '{json.dumps(saved)}')")
+    page.goto(f"{site_url}/index.html?{query}")
+    assert page.evaluate(ROOT_STATE) == [None, "celadon"]
+
+
 def test_toolbar_sets_and_saves_choices(page_factory, site_url):
     page = page_factory()
     page.goto(f"{site_url}/index.html")
@@ -133,7 +163,7 @@ def test_toolbar_sets_and_saves_choices(page_factory, site_url):
         "rose",
     ]
     saved = page.evaluate("JSON.parse(localStorage.getItem('facet-site'))")
-    assert saved == {"theme": "light", "lang": "zh", "accent": "rose"}
+    assert saved == {"theme": "light", "lang": "zh", "accent": "rose", "palette": ""}
     assert page.evaluate("localStorage.getItem('facet-theme')") == "light"
 
 
@@ -166,7 +196,7 @@ def test_saved_theme_applies_before_first_paint(page_factory, site_url):
 
 def test_bogus_choices_are_ignored(page_factory, site_url):
     page = page_factory()
-    page.goto(f"{site_url}/index.html?theme=bogus&accent=zzz&lang=xx")
+    page.goto(f"{site_url}/index.html?theme=bogus&accent=zzz&lang=xx&palette=qqq")
     root = "document.documentElement"
     assert page.evaluate(f"[{root}.dataset.theme, {root}.lang, {root}.dataset.accent]") == [
         "dark",
@@ -177,12 +207,15 @@ def test_bogus_choices_are_ignored(page_factory, site_url):
         "[localStorage.getItem('facet-site'), localStorage.getItem('facet-theme')].join('|')"
     )
     assert "bogus" not in stored and "zzz" not in stored and "xx" not in stored.replace("xxx", "")
+    assert "qqq" not in stored
+    assert page.evaluate("document.documentElement.dataset.palette") is None
 
 
 def test_bogus_saved_values_are_ignored(page_factory, site_url):
     page = page_factory()
     page.add_init_script(
-        "localStorage.setItem('facet-site', JSON.stringify({theme:'x', lang:'y', accent:'z'}));"
+        "localStorage.setItem('facet-site',"
+        " JSON.stringify({theme:'x', lang:'y', accent:'z', palette:'q'}));"
         "localStorage.setItem('facet-theme', 'nope')"
     )
     page.goto(f"{site_url}/index.html")
@@ -192,6 +225,7 @@ def test_bogus_saved_values_are_ignored(page_factory, site_url):
         "en",
         None,
     ]
+    assert page.evaluate(f"{root}.dataset.palette") is None
 
 
 def test_reference_site_defaults_to_auto(browser, site_url):
