@@ -67,7 +67,9 @@ rules (`[hidden]`, the reduced-motion block); keep it to those two.
   pigment; change it only for contrast, and record the change on `site/color.html`. A new palette
   comes from a real pigment set; record its source colors there. `--f-pigment-1/2/3` are fills and
   marks, never text. The status colors are one mineral set in every palette: malachite, yellow
-  ochre, vermilion and azurite.
+  ochre, vermilion and azurite. Warm paper sits nearer the middle than the default grounds, so in
+  palettes the syntax, chart and magnitude-ramp colors move one lightness step away from it; test
+  every palette with the same contrast checks as the default.
 - **Bilingual.** Test every component in English and Chinese (`lang="zh-Hans"`); never assume Latin
   widths. Chinese gets its own line-height, `letter-spacing: 0` and breaks between any two
   characters; never `word-break: keep-all`.

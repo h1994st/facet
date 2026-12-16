@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 from checks import (
+    PALETTES,
     TO_RGB,
     _lum,
     cat_text_overlaps,
@@ -130,7 +131,6 @@ def test_every_accent_is_readable(page_factory, site_url, theme):
         assert contrast(page, "main a") >= 4.5, accent
 
 
-PALETTES = ["azurite", "malachite", "turquoise", "vermilion", "celadon"]
 ROOT_STATE = "[document.documentElement.dataset.accent, document.documentElement.dataset.palette]"
 
 
@@ -631,9 +631,12 @@ def test_neutral_surfaces(page_factory, site_url, theme, expected):
     assert got == expected
 
 
+@pytest.mark.parametrize("palette", [None, *PALETTES])
 @pytest.mark.parametrize("theme", ["dark", "light"])
-def test_secondary_text_tokens_are_readable_on_every_neutral(page_factory, site_url, theme):
-    page = page_factory(theme=theme)
+def test_secondary_text_tokens_are_readable_on_every_neutral(
+    page_factory, site_url, theme, palette
+):
+    page = page_factory(theme=theme, palette=palette)
     page.goto(f"{site_url}/components.html")
     rgb = page.evaluate(
         f"""(() => {{

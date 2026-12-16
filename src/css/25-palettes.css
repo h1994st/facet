@@ -13,10 +13,8 @@
     --f-surface: var(--f-unless-light, oklch(0.264 0.024 249))
       var(--f-unless-dark, oklch(0.945 0.019 83));
     --f-fg: var(--f-unless-light, oklch(0.91 0.026 82)) var(--f-unless-dark, oklch(0.272 0.013 72));
-    --f-fg-2: var(--f-unless-light, oklch(0.741 0.023 81))
-      var(--f-unless-dark, oklch(0.455 0.02 70));
-    --f-fg-3: var(--f-unless-light, oklch(0.691 0.023 81))
-      var(--f-unless-dark, oklch(0.505 0.02 70));
+    --f-fg-2: var(--f-unless-light, oklch(0.741 0.023 81)) var(--f-unless-dark, oklch(0.43 0.02 70));
+    --f-fg-3: var(--f-unless-light, oklch(0.691 0.023 81)) var(--f-unless-dark, oklch(0.48 0.02 70));
     --f-line: var(--f-unless-light, oklch(0.339 0.029 249))
       var(--f-unless-dark, oklch(0.843 0.03 83));
     --f-line-2: var(--f-unless-light, oklch(0.409 0.029 249))
@@ -54,9 +52,9 @@
       var(--f-unless-dark, oklch(0.966 0.013 82));
     --f-fg: var(--f-unless-light, oklch(0.936 0.02 85)) var(--f-unless-dark, oklch(0.276 0.016 59));
     --f-fg-2: var(--f-unless-light, oklch(0.753 0.027 77))
-      var(--f-unless-dark, oklch(0.488 0.024 62));
+      var(--f-unless-dark, oklch(0.448 0.024 62));
     --f-fg-3: var(--f-unless-light, oklch(0.703 0.027 77))
-      var(--f-unless-dark, oklch(0.523 0.024 62));
+      var(--f-unless-dark, oklch(0.498 0.024 62));
     --f-line: var(--f-unless-light, oklch(0.318 0.019 57))
       var(--f-unless-dark, oklch(0.867 0.03 83));
     --f-line-2: var(--f-unless-light, oklch(0.388 0.019 57))
@@ -95,9 +93,9 @@
       var(--f-unless-dark, oklch(0.972 0.013 82));
     --f-fg: var(--f-unless-light, oklch(0.943 0.021 82)) var(--f-unless-dark, oklch(0.274 0.012 56));
     --f-fg-2: var(--f-unless-light, oklch(0.754 0.023 81))
-      var(--f-unless-dark, oklch(0.48 0.021 59));
+      var(--f-unless-dark, oklch(0.455 0.021 59));
     --f-fg-3: var(--f-unless-light, oklch(0.704 0.023 81))
-      var(--f-unless-dark, oklch(0.525 0.021 59));
+      var(--f-unless-dark, oklch(0.505 0.021 59));
     --f-line: var(--f-unless-light, oklch(0.343 0.025 184))
       var(--f-unless-dark, oklch(0.872 0.029 78));
     --f-line-2: var(--f-unless-light, oklch(0.413 0.025 184))
@@ -134,8 +132,8 @@
     --f-surface: var(--f-unless-light, oklch(0.265 0.017 51))
       var(--f-unless-dark, oklch(0.945 0.021 86));
     --f-fg: var(--f-unless-light, oklch(0.909 0.029 85)) var(--f-unless-dark, oklch(0.351 0.021 52));
-    --f-fg-2: var(--f-unless-light, oklch(0.75 0.03 80)) var(--f-unless-dark, oklch(0.482 0.026 58));
-    --f-fg-3: var(--f-unless-light, oklch(0.7 0.03 80)) var(--f-unless-dark, oklch(0.502 0.026 58));
+    --f-fg-2: var(--f-unless-light, oklch(0.75 0.03 80)) var(--f-unless-dark, oklch(0.432 0.026 58));
+    --f-fg-3: var(--f-unless-light, oklch(0.7 0.03 80)) var(--f-unless-dark, oklch(0.482 0.026 58));
     --f-line: var(--f-unless-light, oklch(0.327 0.02 54)) var(--f-unless-dark, oklch(0.844 0.03 83));
     --f-line-2: var(--f-unless-light, oklch(0.397 0.02 54))
       var(--f-unless-dark, oklch(0.774 0.03 83));
@@ -172,9 +170,9 @@
       var(--f-unless-dark, oklch(0.957 0.016 83));
     --f-fg: var(--f-unless-light, oklch(0.924 0.025 83)) var(--f-unless-dark, oklch(0.387 0.014 72));
     --f-fg-2: var(--f-unless-light, oklch(0.748 0.022 79))
-      var(--f-unless-dark, oklch(0.493 0.018 74));
+      var(--f-unless-dark, oklch(0.438 0.018 74));
     --f-fg-3: var(--f-unless-light, oklch(0.698 0.022 79))
-      var(--f-unless-dark, oklch(0.513 0.018 74));
+      var(--f-unless-dark, oklch(0.488 0.018 74));
     --f-line: var(--f-unless-light, oklch(0.332 0.012 72))
       var(--f-unless-dark, oklch(0.862 0.03 82));
     --f-line-2: var(--f-unless-light, oklch(0.402 0.012 72))
@@ -233,10 +231,54 @@
     --f-on-accent-deep: oklch(0.924 0.025 83);
   }
 
+  /* Every palette: the warm paper sits closer to the middle than facet's default grounds, so
+     syntax and chart colors move one step away from it (same hues and chroma) to keep their
+     4.5:1 and 3:1 floors. */
+  :root[data-palette] {
+    --f-syn-keyword: var(--f-unless-light, oklch(0.76 0.06 295))
+      var(--f-unless-dark, oklch(0.42 0.07 295));
+    --f-syn-string: var(--f-unless-light, oklch(0.76 0.06 165))
+      var(--f-unless-dark, oklch(0.42 0.07 165));
+    --f-syn-number: var(--f-unless-light, oklch(0.76 0.06 55))
+      var(--f-unless-dark, oklch(0.42 0.07 55));
+    --f-syn-type: var(--f-unless-light, oklch(0.76 0.06 205))
+      var(--f-unless-dark, oklch(0.42 0.07 205));
+    --f-syn-function: var(--f-unless-light, oklch(0.76 0.06 255))
+      var(--f-unless-dark, oklch(0.42 0.07 255));
+    --f-syn-property: var(--f-unless-light, oklch(0.76 0.06 85))
+      var(--f-unless-dark, oklch(0.42 0.07 85));
+    --f-syn-tag: var(--f-unless-light, oklch(0.76 0.06 15))
+      var(--f-unless-dark, oklch(0.42 0.07 15));
+    --f-chart-1: var(--f-unless-light, oklch(0.695 0.105 255))
+      var(--f-unless-dark, oklch(0.4 0.105 255));
+    --f-chart-2: var(--f-unless-light, oklch(0.57 0.105 330))
+      var(--f-unless-dark, oklch(0.55 0.105 330));
+    --f-chart-3: var(--f-unless-light, oklch(0.63 0.105 55))
+      var(--f-unless-dark, oklch(0.49 0.105 55));
+    --f-chart-4: var(--f-unless-light, oklch(0.695 0.105 295))
+      var(--f-unless-dark, oklch(0.4 0.105 295));
+    --f-chart-5: var(--f-unless-light, oklch(0.57 0.105 165))
+      var(--f-unless-dark, oklch(0.55 0.105 165));
+  }
+
   /* With relative colors, the hero's fill takes its hue from the nearest --f-accent, so a part of
      the page with its own accent still gets a hero in that accent. The lightness and chroma stay the
      palette's, unclamped. */
   @supports (color: oklch(from red 0.42 c h)) {
+    /* The magnitude ramp, one step darker on light paper so its faintest step keeps 2:1. */
+    :root[data-palette] {
+      --f-seq-1: var(--f-unless-light, oklch(from var(--f-accent) 0.48 c h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.66 c h));
+      --f-seq-2: var(--f-unless-light, oklch(from var(--f-accent) 0.56 c h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.57 c h));
+      --f-seq-3: var(--f-unless-light, oklch(from var(--f-accent) 0.64 c h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.48 c h));
+      --f-seq-4: var(--f-unless-light, oklch(from var(--f-accent) 0.72 c h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.39 c h));
+      --f-seq-5: var(--f-unless-light, oklch(from var(--f-accent) 0.8 c h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.3 c h));
+    }
+
     :root[data-palette="azurite"] .f-hero {
       --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.454 0.067 h))
         var(--f-unless-dark, oklch(from var(--f-accent) 0.454 0.067 h));

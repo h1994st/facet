@@ -424,38 +424,58 @@
           The status colors are one mineral set in every palette: malachite for success, yellow
           ochre for warning, vermilion for danger and azurite for info.
         </p>
-        <p data-zh="相对于获批样稿的改动，都是为了 4.5:1 的对比度：">
-          Changes from the approved mockup, all for 4.5:1 contrast:
+        <p
+          data-zh="相对于获批样稿的改动，都是为了 4.5:1 的对比度（次要文字要在代码块和差异视图的底色上也够清楚）："
+        >
+          Changes from the approved mockup, all for 4.5:1 contrast (muted text must also read on
+          code blocks and diff tints):
         </p>
         <ul>
-          <li data-zh="石绿，两种主题：卡片底色 L 0.51 改为 0.50">
-            Malachite, both themes: the hero fill, L 0.51 to 0.50.
-          </li>
-          <li data-zh="松石，深色：卡片底色 L 0.512 改为 0.502">
-            Turquoise, dark: the hero fill, L 0.512 to 0.502.
-          </li>
-          <li data-zh="松石，浅色：强调色 L 0.512 改为 0.497；卡片底色 L 0.565 改为 0.505">
-            Turquoise, light: the accent, L 0.512 to 0.497; the hero fill, L 0.565 to 0.505.
+          <li data-zh="石青，浅色：次要文字 L 0.455 改为 0.43。">
+            Azurite, light: the muted text, L 0.455 to 0.43.
           </li>
           <li
-            data-zh="朱砂，浅色：次要文字 L 0.497 改为 0.482；强调色 L 0.503 改为 0.498；卡片底色 L 0.549 改为 0.504"
+            data-zh="石绿，两种主题：卡片底色 L 0.51 改为 0.50；浅色：次要文字 L 0.488 改为 0.448。"
           >
-            Vermilion, light: the muted text, L 0.497 to 0.482; the accent, L 0.503 to 0.498; the
+            Malachite, both themes: the hero fill, L 0.51 to 0.50; light: the muted text, L 0.488 to
+            0.448.
+          </li>
+          <li data-zh="松石，深色：卡片底色 L 0.512 改为 0.502。">
+            Turquoise, dark: the hero fill, L 0.512 to 0.502.
+          </li>
+          <li
+            data-zh="松石，浅色：次要文字 L 0.48 改为 0.455；强调色 L 0.512 改为 0.497；卡片底色 L 0.565 改为 0.505。"
+          >
+            Turquoise, light: the muted text, L 0.48 to 0.455; the accent, L 0.512 to 0.497; the
+            hero fill, L 0.565 to 0.505.
+          </li>
+          <li
+            data-zh="朱砂，浅色：次要文字 L 0.497 改为 0.432；强调色 L 0.503 改为 0.498；卡片底色 L 0.549 改为 0.504。"
+          >
+            Vermilion, light: the muted text, L 0.497 to 0.432; the accent, L 0.503 to 0.498; the
             hero fill, L 0.549 to 0.504.
           </li>
           <li
-            data-zh="青瓷，两种主题：卡片底色 L 0.535 改为 0.495；浅色：次要文字 L 0.518 改为 0.493；强调色 L 0.493 改为 0.488"
+            data-zh="青瓷，两种主题：卡片底色 L 0.535 改为 0.495；浅色：次要文字 L 0.518 改为 0.438；强调色 L 0.493 改为 0.488。"
           >
             Celadon, both themes: the hero fill, L 0.535 to 0.495; light: the muted text, L 0.518 to
-            0.493; the accent, L 0.493 to 0.488.
+            0.438; the accent, L 0.493 to 0.488.
           </li>
           <li
-            data-zh="超出中性色 0.03 上限的线条和次要文字（石青、朱砂、青瓷浅色的线条，朱砂深色的次要文字）：饱和度降到 0.03"
+            data-zh="超出中性色 0.03 上限的线条和次要文字（石青、朱砂、青瓷浅色的线条，朱砂深色的次要文字）：饱和度降到 0.03。"
           >
             Lines and muted text over the 0.03 neutral limit (Azurite, Vermilion and Celadon light
             lines; Vermilion dark muted text): chroma lowered to 0.03.
           </li>
         </ul>
+        <p
+          data-zh="暖色的纸比 facet 默认的底色更靠近中间亮度，所以在任何色板里，语法色、图表色和数量色阶都往远离纸的方向挪一步（浅色主题更深，图表色在深色主题更亮）。色相和饱和度不变，语法色保持 4.5:1，图表色 3:1，色阶最淡的一级 2:1。"
+        >
+          Warm paper sits closer to the middle than facet's default grounds. So in every palette,
+          the syntax colors, chart colors and magnitude ramp move one step away from the paper
+          (darker on light, and chart colors lighter on dark). Hues and chroma stay the same; syntax
+          colors keep 4.5:1, chart colors 3:1, and the faintest ramp step 2:1.
+        </p>
       </section>
 
       <section id="status">

@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 import pytest
-from checks import contrast_in_place, focus_ring, no_hscroll
+from checks import PALETTES, contrast_in_place, focus_ring, no_hscroll
 
 ROOT = Path(__file__).resolve().parents[1]
 DIFF = "#demo-diff"
@@ -28,9 +28,10 @@ def test_syntax_colors_stay_low_in_chroma():
     assert chromas and max(chromas) <= 0.08
 
 
+@pytest.mark.parametrize("palette", [None, *PALETTES])
 @pytest.mark.parametrize("theme", ["dark", "light"])
-def test_syntax_colors_are_readable_on_code_and_diff_lines(page_factory, site_url, theme):
-    page = page_factory(theme=theme)
+def test_syntax_colors_are_readable_on_code_and_diff_lines(page_factory, site_url, theme, palette):
+    page = page_factory(theme=theme, palette=palette)
     page.goto(f"{site_url}/components.html")
     seen = set()
     for scope in ["#demo-syntax", *(f"{DIFF} .f-diff__line{k}" for k in ["", "--add", "--del"])]:

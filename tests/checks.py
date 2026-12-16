@@ -109,3 +109,7 @@ def contrast_in_place(page, selector):
     )
     a, b = sorted([_lum(fg), _lum(bg)], reverse=True)
     return (a + 0.05) / (b + 0.05)
+
+
+# The mineral palettes (data-palette), in the order of src/css/25-palettes.css.
+PALETTES = ["azurite", "malachite", "turquoise", "vermilion", "celadon"]

@@ -5,7 +5,7 @@ from itertools import pairwise
 from pathlib import Path
 
 import pytest
-from checks import TO_RGB, _lum, contrast, no_hscroll
+from checks import PALETTES, TO_RGB, _lum, contrast, no_hscroll
 
 ROOT = Path(__file__).resolve().parents[1]
 FACET = "import('/dist/js/facet.js')"
@@ -49,13 +49,15 @@ def rgb(page, colors):
     return page.evaluate(f"(cs) => cs.map(c => ({TO_RGB})(c))", colors)
 
 
+@pytest.mark.parametrize("palette", [None, *PALETTES])
 @pytest.mark.parametrize("theme", ["dark", "light"])
-def test_series_tokens_and_their_contrast(page_factory, site_url, theme):
-    page = page_factory(theme=theme)
+def test_series_tokens_and_their_contrast(page_factory, site_url, theme, palette):
+    page = page_factory(theme=theme, palette=palette)
     page.goto(f"{site_url}/components.html")
     names = [f"--f-chart-{i}" for i in range(1, 6)]
     got = page.evaluate(RESOLVE, names)
-    assert got == SERIES[theme]
+    if palette is None:
+        assert got == SERIES[theme]
     # Every mark keeps 3:1 against the chart surface.
     surface = rgb(page, page.evaluate(RESOLVE, ["--f-bg-2"]))[0]
     for name, color in zip(names, rgb(page, got), strict=True):
@@ -63,11 +65,14 @@ def test_series_tokens_and_their_contrast(page_factory, site_url, theme):
 
 
 @pytest.mark.parametrize("theme", ["dark", "light"])
-@pytest.mark.parametrize("accent", [None, "rose", "moss", "teal"])
+@pytest.mark.parametrize(
+    "accent, palette",
+    [(None, None), ("rose", None), ("moss", None), ("teal", None)] + [(None, p) for p in PALETTES],
+)
 def test_magnitude_ramp_follows_the_accent_and_reads_as_a_ramp(
-    page_factory, site_url, theme, accent
+    page_factory, site_url, theme, accent, palette
 ):
-    page = page_factory(theme=theme, accent=accent)
+    page = page_factory(theme=theme, accent=accent, palette=palette)
     page.goto(f"{site_url}/components.html")
     names = [f"--f-seq-{i}" for i in range(1, 6)]
     ramp = page.evaluate(RESOLVE, names)
