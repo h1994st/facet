@@ -76,8 +76,14 @@
     color: var(--f-accent-deep);
   }
 
+  /* A palette's deep fill is lighter than the default one, so it sets a smaller mix to keep
+     the button text at 4.5:1 on hover. */
   .f-hero .f-btn--primary:hover {
-    background: color-mix(in oklch, var(--f-on-accent-deep) 88%, var(--f-accent-deep));
+    background: color-mix(
+      in oklch,
+      var(--f-on-accent-deep),
+      var(--f-accent-deep) var(--f-hero-hover-mix, 12%)
+    );
   }
 
   .f-hero .f-btn:not(.f-btn--primary) {

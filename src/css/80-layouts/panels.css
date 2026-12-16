@@ -13,7 +13,7 @@
     overflow: hidden;
     scroll-snap-align: start;
     scroll-snap-stop: always; /* one swipe or wheel turn moves one panel, never two */
-    background-color: oklch(0.13 0.012 260);
+    background-color: oklch(0.13 0.012 var(--f-neutral-hue));
     background-image: var(--f-panel-image, none);
     background-position: center;
     background-size: cover;

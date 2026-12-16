@@ -70,6 +70,9 @@
     --f-pigment-1: var(--f-accent);
     --f-pigment-2: var(--f-accent);
     --f-pigment-3: var(--f-accent);
+    /* The hue of the fixed dark grounds and inks in layouts (panels, cover, deck). Cool by
+       default; a mineral palette sets its own. */
+    --f-neutral-hue: 260;
     /* A deep shade of the accent for filled cards (.f-hero), the same in both themes. These are
        Slate, for browsers without relative colors; the @supports block below derives them from
        the accent. */

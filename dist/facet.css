@@ -74,6 +74,9 @@
     --f-pigment-1: var(--f-accent);
     --f-pigment-2: var(--f-accent);
     --f-pigment-3: var(--f-accent);
+    /* The hue of the fixed dark grounds and inks in layouts (panels, cover, deck). Cool by
+       default; a mineral palette sets its own. */
+    --f-neutral-hue: 260;
     /* A deep shade of the accent for filled cards (.f-hero), the same in both themes. These are
        Slate, for browsers without relative colors; the @supports block below derives them from
        the accent. */
@@ -363,6 +366,19 @@
       var(--f-unless-dark, oklch(0.52 0.135 33));
     --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
       var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-neutral-hue: var(--f-unless-light, 249) var(--f-unless-dark, 72);
+    --f-seq-1: var(--f-unless-light, oklch(0.48 0.055 242))
+      var(--f-unless-dark, oklch(0.66 0.067 241));
+    --f-seq-2: var(--f-unless-light, oklch(0.56 0.055 242))
+      var(--f-unless-dark, oklch(0.57 0.067 241));
+    --f-seq-3: var(--f-unless-light, oklch(0.64 0.055 242))
+      var(--f-unless-dark, oklch(0.48 0.067 241));
+    --f-seq-4: var(--f-unless-light, oklch(0.72 0.055 242))
+      var(--f-unless-dark, oklch(0.39 0.067 241));
+    --f-seq-5: var(--f-unless-light, oklch(0.8 0.055 242))
+      var(--f-unless-dark, oklch(0.3 0.067 241));
+    --cat-shadow: var(--f-unless-light, rgb(0 0 0 / 0.35))
+      var(--f-unless-dark, oklch(0.25 0.02 72 / 0.13));
   }
 
   /* Malachite: Malachite Green #658777, Yellow Ochre #C4A269, Earth Brown #765343, Warm White #F0E9DB. */
@@ -403,6 +419,19 @@
       var(--f-unless-dark, oklch(0.52 0.135 33));
     --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
       var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-neutral-hue: var(--f-unless-light, 61) var(--f-unless-dark, 59);
+    --f-seq-1: var(--f-unless-light, oklch(0.48 0.047 164))
+      var(--f-unless-dark, oklch(0.66 0.045 165));
+    --f-seq-2: var(--f-unless-light, oklch(0.56 0.047 164))
+      var(--f-unless-dark, oklch(0.57 0.045 165));
+    --f-seq-3: var(--f-unless-light, oklch(0.64 0.047 164))
+      var(--f-unless-dark, oklch(0.48 0.045 165));
+    --f-seq-4: var(--f-unless-light, oklch(0.72 0.047 164))
+      var(--f-unless-dark, oklch(0.39 0.045 165));
+    --f-seq-5: var(--f-unless-light, oklch(0.8 0.047 164))
+      var(--f-unless-dark, oklch(0.3 0.045 165));
+    --cat-shadow: var(--f-unless-light, rgb(0 0 0 / 0.35))
+      var(--f-unless-dark, oklch(0.25 0.02 59 / 0.13));
   }
 
   /* Turquoise: Turquoise #73A6A0, Dusty Red #B97868, Pale Apricot #DFC3A5, Chalk White #F3EBDD. */
@@ -444,6 +473,19 @@
       var(--f-unless-dark, oklch(0.52 0.135 33));
     --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
       var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-neutral-hue: var(--f-unless-light, 190) var(--f-unless-dark, 56);
+    --f-seq-1: var(--f-unless-light, oklch(0.48 0.057 186))
+      var(--f-unless-dark, oklch(0.66 0.055 186));
+    --f-seq-2: var(--f-unless-light, oklch(0.56 0.057 186))
+      var(--f-unless-dark, oklch(0.57 0.055 186));
+    --f-seq-3: var(--f-unless-light, oklch(0.64 0.057 186))
+      var(--f-unless-dark, oklch(0.48 0.055 186));
+    --f-seq-4: var(--f-unless-light, oklch(0.72 0.057 186))
+      var(--f-unless-dark, oklch(0.39 0.055 186));
+    --f-seq-5: var(--f-unless-light, oklch(0.8 0.057 186))
+      var(--f-unless-dark, oklch(0.3 0.055 186));
+    --cat-shadow: var(--f-unless-light, rgb(0 0 0 / 0.35))
+      var(--f-unless-dark, oklch(0.25 0.02 56 / 0.13));
   }
 
   /* Vermilion: Vermilion #B44C38, Golden Ochre #BD975A, Dark Umber #443831, Ivory #EAE0CC. */
@@ -481,6 +523,14 @@
       var(--f-unless-dark, oklch(0.505 0.135 33));
     --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
       var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-neutral-hue: var(--f-unless-light, 51) var(--f-unless-dark, 52);
+    --f-seq-1: var(--f-unless-light, oklch(0.48 0.11 34)) var(--f-unless-dark, oklch(0.66 0.11 33));
+    --f-seq-2: var(--f-unless-light, oklch(0.56 0.11 34)) var(--f-unless-dark, oklch(0.57 0.11 33));
+    --f-seq-3: var(--f-unless-light, oklch(0.64 0.11 34)) var(--f-unless-dark, oklch(0.48 0.11 33));
+    --f-seq-4: var(--f-unless-light, oklch(0.72 0.11 34)) var(--f-unless-dark, oklch(0.39 0.11 33));
+    --f-seq-5: var(--f-unless-light, oklch(0.8 0.11 34)) var(--f-unless-dark, oklch(0.3 0.11 33));
+    --cat-shadow: var(--f-unless-light, rgb(0 0 0 / 0.35))
+      var(--f-unless-dark, oklch(0.25 0.02 52 / 0.13));
   }
 
   /* Celadon: Slate Blue #718690, Pale Celadon #9AADA0, Sand #D5C2A0, Charcoal Brown #49433C. */
@@ -521,6 +571,19 @@
       var(--f-unless-dark, oklch(0.5 0.135 33));
     --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
       var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-neutral-hue: var(--f-unless-light, 67) var(--f-unless-dark, 72);
+    --f-seq-1: var(--f-unless-light, oklch(0.48 0.024 228))
+      var(--f-unless-dark, oklch(0.66 0.032 230));
+    --f-seq-2: var(--f-unless-light, oklch(0.56 0.024 228))
+      var(--f-unless-dark, oklch(0.57 0.032 230));
+    --f-seq-3: var(--f-unless-light, oklch(0.64 0.024 228))
+      var(--f-unless-dark, oklch(0.48 0.032 230));
+    --f-seq-4: var(--f-unless-light, oklch(0.72 0.024 228))
+      var(--f-unless-dark, oklch(0.39 0.032 230));
+    --f-seq-5: var(--f-unless-light, oklch(0.8 0.024 228))
+      var(--f-unless-dark, oklch(0.3 0.032 230));
+    --cat-shadow: var(--f-unless-light, rgb(0 0 0 / 0.35))
+      var(--f-unless-dark, oklch(0.25 0.02 72 / 0.13));
   }
 
   :root[data-palette="azurite"] .f-hero {
@@ -557,6 +620,7 @@
      syntax and chart colors move one step away from it (same hues and chroma) to keep their
      4.5:1 and 3:1 floors. */
   :root[data-palette] {
+    --f-hero-hover-mix: 5%;
     --f-syn-keyword: var(--f-unless-light, oklch(0.76 0.06 295))
       var(--f-unless-dark, oklch(0.42 0.07 295));
     --f-syn-string: var(--f-unless-light, oklch(0.76 0.06 165))
@@ -585,45 +649,46 @@
 
   /* With relative colors, the hero's fill takes its hue from the nearest --f-accent, so a part of
      the page with its own accent still gets a hero in that accent. The lightness and chroma stay the
-     palette's, unclamped. */
+     palette's; min() keeps a near-neutral accent near-neutral. */
   @supports (color: oklch(from red 0.42 c h)) {
-    /* The magnitude ramp, one step darker on light paper so its faintest step keeps 2:1. */
+    /* The magnitude ramp, one step darker on light paper so its faintest step keeps 2:1. Chroma
+       stops at 0.11, so the strongest Vermilion steps stay inside sRGB. */
     :root[data-palette] {
-      --f-seq-1: var(--f-unless-light, oklch(from var(--f-accent) 0.48 c h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.66 c h));
-      --f-seq-2: var(--f-unless-light, oklch(from var(--f-accent) 0.56 c h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.57 c h));
-      --f-seq-3: var(--f-unless-light, oklch(from var(--f-accent) 0.64 c h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.48 c h));
-      --f-seq-4: var(--f-unless-light, oklch(from var(--f-accent) 0.72 c h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.39 c h));
-      --f-seq-5: var(--f-unless-light, oklch(from var(--f-accent) 0.8 c h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.3 c h));
+      --f-seq-1: var(--f-unless-light, oklch(from var(--f-accent) 0.48 min(c, 0.11) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.66 min(c, 0.11) h));
+      --f-seq-2: var(--f-unless-light, oklch(from var(--f-accent) 0.56 min(c, 0.11) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.57 min(c, 0.11) h));
+      --f-seq-3: var(--f-unless-light, oklch(from var(--f-accent) 0.64 min(c, 0.11) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.48 min(c, 0.11) h));
+      --f-seq-4: var(--f-unless-light, oklch(from var(--f-accent) 0.72 min(c, 0.11) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.39 min(c, 0.11) h));
+      --f-seq-5: var(--f-unless-light, oklch(from var(--f-accent) 0.8 min(c, 0.11) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.3 min(c, 0.11) h));
     }
 
     :root[data-palette="azurite"] .f-hero {
-      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.454 0.067 h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.454 0.067 h));
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.454 min(c, 0.067) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.454 min(c, 0.067) h));
     }
 
     :root[data-palette="malachite"] .f-hero {
-      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.5 0.042 h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.5 0.042 h));
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.5 min(c, 0.042) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.5 min(c, 0.042) h));
     }
 
     :root[data-palette="turquoise"] .f-hero {
-      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.502 0.055 h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.505 0.056 h));
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.502 min(c, 0.055) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.505 min(c, 0.056) h));
     }
 
     :root[data-palette="vermilion"] .f-hero {
-      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.491 0.128 h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.504 0.14 h));
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.491 min(c, 0.128) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.504 min(c, 0.14) h));
     }
 
     :root[data-palette="celadon"] .f-hero {
-      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.495 0.029 h))
-        var(--f-unless-dark, oklch(from var(--f-accent) 0.495 0.029 h));
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.495 min(c, 0.029) h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.495 min(c, 0.029) h));
     }
   }
 }
@@ -4212,8 +4277,14 @@
     color: var(--f-accent-deep);
   }
 
+  /* A palette's deep fill is lighter than the default one, so it sets a smaller mix to keep
+     the button text at 4.5:1 on hover. */
   .f-hero .f-btn--primary:hover {
-    background: color-mix(in oklch, var(--f-on-accent-deep) 88%, var(--f-accent-deep));
+    background: color-mix(
+      in oklch,
+      var(--f-on-accent-deep),
+      var(--f-accent-deep) var(--f-hero-hover-mix, 12%)
+    );
   }
 
   .f-hero .f-btn:not(.f-btn--primary) {
@@ -5070,7 +5141,7 @@
     align-items: end;
     min-height: 100svh;
     overflow: hidden;
-    background: oklch(0.2 0.012 260);
+    background: oklch(0.2 0.012 var(--f-neutral-hue));
     color: #fff;
     /* Media is dark in both themes, so components on it read the on-media tones. */
     --f-fg: #fff;
@@ -5215,7 +5286,7 @@
      it as a color: {"c": "var(--f-deck-ink)"}. */
   .f-deck {
     --f-deck-ink: #e8ebf2;
-    --f-deck-ink: light-dark(oklch(0.45 0.02 260), #e8ebf2);
+    --f-deck-ink: light-dark(oklch(0.45 0.02 var(--f-neutral-hue)), #e8ebf2);
   }
 
   .f-deck__slide {
@@ -6096,7 +6167,7 @@
     overflow: hidden;
     scroll-snap-align: start;
     scroll-snap-stop: always; /* one swipe or wheel turn moves one panel, never two */
-    background-color: oklch(0.13 0.012 260);
+    background-color: oklch(0.13 0.012 var(--f-neutral-hue));
     background-image: var(--f-panel-image, none);
     background-position: center;
     background-size: cover;

@@ -274,6 +274,11 @@
   margin-top: var(--f-space-4);
 }
 
+/* Palette tiles carry a table of values, so their columns are wider. */
+.site-grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+}
+
 .site-tile {
   min-width: 0;
   overflow: hidden;
@@ -529,4 +534,22 @@
   width: 2.2rem;
   border: 1px solid var(--f-line);
   font: 600 0.7rem/1 var(--f-font-serif);
+}
+
+.site-pal__values {
+  margin-top: var(--f-space-2);
+  border-collapse: collapse;
+  color: var(--f-fg-2);
+  font: 0.68rem/1.5 var(--f-font-mono);
+}
+
+.site-pal__values :is(th, td) {
+  padding: 0 0.6em 0 0;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.site-pal__values code {
+  color: var(--f-fg);
 }

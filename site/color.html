@@ -208,16 +208,16 @@
           <code>data-accent</code>. Try the swatches at the end of the toolbar.
         </p>
         <p
-          data-zh="颜料的饱和度最高 C 0.14，纸、墨和线条最高 C 0.03。亮度取自颜料，只为对比度而改。<code>--f-pigment-1</code>、<code>--f-pigment-2</code> 和 <code>--f-pigment-3</code> 用于填色和标记，不用于文字。每块色板的上方是来源颜色，下方是深色和浅色主题的页面、强调色和三种颜料。"
+          data-zh="颜料的饱和度最高 C 0.14，纸、墨和线条最高 C 0.03。亮度取自颜料，只为对比度而改。<code>--f-pigment-1</code>、<code>--f-pigment-2</code> 和 <code>--f-pigment-3</code> 用于填色和标记，不用于文字。每块色板的上方是来源颜色，下方是深色和浅色主题的页面、强调色和三种颜料，以及它们的 OKLCH 值。"
         >
           Pigments go up to chroma 0.14, and the paper, ink and lines up to 0.03. Lightness comes
           from the pigment and changes only for contrast. Use <code>--f-pigment-1</code>,
           <code>--f-pigment-2</code> and <code>--f-pigment-3</code> for fills and marks, never for
           text. Each tile shows the source colors on top, then the page, the accent and the three
-          pigments in each theme.
+          pigments in each theme, with their OKLCH values.
         </p>
-        <div class="site-grid">
-          <div class="site-tile site-pal">
+        <div class="site-grid site-grid--wide">
+          <div class="site-tile site-pal" data-palette-tile="azurite">
             <div class="site-pal__src">
               <span style="background: #315b78" title="Azurite Blue #315B78 · C 0.067"></span>
               <span style="background: #a64f3d" title="Ochre Red #A64F3D · C 0.119"></span>
@@ -255,9 +255,58 @@
                 <span style="background: oklch(0.533 0.119 33)"></span>
                 <span style="background: oklch(0.729 0.084 77)"></span>
               </div>
+              <table class="site-pal__values">
+                <tr>
+                  <th>L C H</th>
+                  <th data-zh="深色">dark</th>
+                  <th data-zh="浅色">light</th>
+                </tr>
+                <tr data-token="--f-bg" data-values="oklch(0.222 0.02 249) / oklch(0.91 0.026 82)">
+                  <th><code>bg</code></th>
+                  <td>0.222 0.02 249</td>
+                  <td>0.91 0.026 82</td>
+                </tr>
+                <tr data-token="--f-fg" data-values="oklch(0.91 0.026 82) / oklch(0.272 0.013 72)">
+                  <th><code>fg</code></th>
+                  <td>0.91 0.026 82</td>
+                  <td>0.272 0.013 72</td>
+                </tr>
+                <tr
+                  data-token="--f-accent"
+                  data-values="oklch(0.747 0.055 242) / oklch(0.454 0.067 241)"
+                >
+                  <th><code>accent</code></th>
+                  <td>0.747 0.055 242</td>
+                  <td>0.454 0.067 241</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-1"
+                  data-values="oklch(0.707 0.061 242) / oklch(0.454 0.067 241)"
+                >
+                  <th><code>pigment-1</code></th>
+                  <td>0.707 0.061 242</td>
+                  <td>0.454 0.067 241</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-2"
+                  data-values="oklch(0.71 0.103 36) / oklch(0.533 0.119 33)"
+                >
+                  <th><code>pigment-2</code></th>
+                  <td>0.71 0.103 36</td>
+                  <td>0.533 0.119 33</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-3"
+                  data-values="oklch(0.775 0.081 79) / oklch(0.729 0.084 77)"
+                >
+                  <th><code>pigment-3</code></th>
+                  <td>0.775 0.081 79</td>
+                  <td>0.729 0.084 77</td>
+                </tr>
+              </table>
             </div>
           </div>
-          <div class="site-tile site-pal">
+          <div class="site-tile site-pal" data-palette-tile="malachite">
             <div class="site-pal__src">
               <span style="background: #658777" title="Malachite Green #658777 · C 0.046"></span>
               <span style="background: #c4a269" title="Yellow Ochre #C4A269 · C 0.085"></span>
@@ -295,9 +344,58 @@
                 <span style="background: oklch(0.73 0.085 80)"></span>
                 <span style="background: oklch(0.476 0.053 46)"></span>
               </div>
+              <table class="site-pal__values">
+                <tr>
+                  <th>L C H</th>
+                  <th data-zh="深色">dark</th>
+                  <th data-zh="浅色">light</th>
+                </tr>
+                <tr data-token="--f-bg" data-values="oklch(0.218 0.011 61) / oklch(0.936 0.02 85)">
+                  <th><code>bg</code></th>
+                  <td>0.218 0.011 61</td>
+                  <td>0.936 0.02 85</td>
+                </tr>
+                <tr data-token="--f-fg" data-values="oklch(0.936 0.02 85) / oklch(0.276 0.016 59)">
+                  <th><code>fg</code></th>
+                  <td>0.936 0.02 85</td>
+                  <td>0.276 0.016 59</td>
+                </tr>
+                <tr
+                  data-token="--f-accent"
+                  data-values="oklch(0.776 0.047 164) / oklch(0.498 0.045 165)"
+                >
+                  <th><code>accent</code></th>
+                  <td>0.776 0.047 164</td>
+                  <td>0.498 0.045 165</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-1"
+                  data-values="oklch(0.734 0.049 165) / oklch(0.593 0.046 164)"
+                >
+                  <th><code>pigment-1</code></th>
+                  <td>0.734 0.049 165</td>
+                  <td>0.593 0.046 164</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-2"
+                  data-values="oklch(0.793 0.082 82) / oklch(0.73 0.085 80)"
+                >
+                  <th><code>pigment-2</code></th>
+                  <td>0.793 0.082 82</td>
+                  <td>0.73 0.085 80</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-3"
+                  data-values="oklch(0.664 0.055 49) / oklch(0.476 0.053 46)"
+                >
+                  <th><code>pigment-3</code></th>
+                  <td>0.664 0.055 49</td>
+                  <td>0.476 0.053 46</td>
+                </tr>
+              </table>
             </div>
           </div>
-          <div class="site-tile site-pal">
+          <div class="site-tile site-pal" data-palette-tile="turquoise">
             <div class="site-pal__src">
               <span style="background: #73a6a0" title="Turquoise #73A6A0 · C 0.055"></span>
               <span style="background: #b97868" title="Dusty Red #B97868 · C 0.086"></span>
@@ -335,9 +433,61 @@
                 <span style="background: oklch(0.637 0.086 34)"></span>
                 <span style="background: oklch(0.833 0.051 69)"></span>
               </div>
+              <table class="site-pal__values">
+                <tr>
+                  <th>L C H</th>
+                  <th data-zh="深色">dark</th>
+                  <th data-zh="浅色">light</th>
+                </tr>
+                <tr
+                  data-token="--f-bg"
+                  data-values="oklch(0.235 0.018 190) / oklch(0.943 0.021 82)"
+                >
+                  <th><code>bg</code></th>
+                  <td>0.235 0.018 190</td>
+                  <td>0.943 0.021 82</td>
+                </tr>
+                <tr data-token="--f-fg" data-values="oklch(0.943 0.021 82) / oklch(0.274 0.012 56)">
+                  <th><code>fg</code></th>
+                  <td>0.943 0.021 82</td>
+                  <td>0.274 0.012 56</td>
+                </tr>
+                <tr
+                  data-token="--f-accent"
+                  data-values="oklch(0.803 0.057 186) / oklch(0.497 0.055 186)"
+                >
+                  <th><code>accent</code></th>
+                  <td>0.803 0.057 186</td>
+                  <td>0.497 0.055 186</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-1"
+                  data-values="oklch(0.777 0.058 186) / oklch(0.687 0.055 187)"
+                >
+                  <th><code>pigment-1</code></th>
+                  <td>0.777 0.058 186</td>
+                  <td>0.687 0.055 187</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-2"
+                  data-values="oklch(0.747 0.077 35) / oklch(0.637 0.086 34)"
+                >
+                  <th><code>pigment-2</code></th>
+                  <td>0.747 0.077 35</td>
+                  <td>0.637 0.086 34</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-3"
+                  data-values="oklch(0.85 0.049 70) / oklch(0.833 0.051 69)"
+                >
+                  <th><code>pigment-3</code></th>
+                  <td>0.85 0.049 70</td>
+                  <td>0.833 0.051 69</td>
+                </tr>
+              </table>
             </div>
           </div>
-          <div class="site-tile site-pal">
+          <div class="site-tile site-pal" data-palette-tile="vermilion">
             <div class="site-pal__src">
               <span style="background: #b44c38" title="Vermilion #B44C38 · C 0.140"></span>
               <span style="background: #bd975a" title="Golden Ochre #BD975A · C 0.091"></span>
@@ -375,9 +525,58 @@
                 <span style="background: oklch(0.698 0.091 78)"></span>
                 <span style="background: oklch(0.351 0.021 52)"></span>
               </div>
+              <table class="site-pal__values">
+                <tr>
+                  <th>L C H</th>
+                  <th data-zh="深色">dark</th>
+                  <th data-zh="浅色">light</th>
+                </tr>
+                <tr data-token="--f-bg" data-values="oklch(0.225 0.013 51) / oklch(0.909 0.029 85)">
+                  <th><code>bg</code></th>
+                  <td>0.225 0.013 51</td>
+                  <td>0.909 0.029 85</td>
+                </tr>
+                <tr data-token="--f-fg" data-values="oklch(0.909 0.029 85) / oklch(0.351 0.021 52)">
+                  <th><code>fg</code></th>
+                  <td>0.909 0.029 85</td>
+                  <td>0.351 0.021 52</td>
+                </tr>
+                <tr
+                  data-token="--f-accent"
+                  data-values="oklch(0.72 0.125 34) / oklch(0.498 0.135 33)"
+                >
+                  <th><code>accent</code></th>
+                  <td>0.72 0.125 34</td>
+                  <td>0.498 0.135 33</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-1"
+                  data-values="oklch(0.69 0.131 34) / oklch(0.549 0.14 33)"
+                >
+                  <th><code>pigment-1</code></th>
+                  <td>0.69 0.131 34</td>
+                  <td>0.549 0.14 33</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-2"
+                  data-values="oklch(0.784 0.085 77) / oklch(0.698 0.091 78)"
+                >
+                  <th><code>pigment-2</code></th>
+                  <td>0.784 0.085 77</td>
+                  <td>0.698 0.091 78</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-3"
+                  data-values="oklch(0.583 0.031 56) / oklch(0.351 0.021 52)"
+                >
+                  <th><code>pigment-3</code></th>
+                  <td>0.583 0.031 56</td>
+                  <td>0.351 0.021 52</td>
+                </tr>
+              </table>
             </div>
           </div>
-          <div class="site-tile site-pal">
+          <div class="site-tile site-pal" data-palette-tile="celadon">
             <div class="site-pal__src">
               <span style="background: #718690" title="Slate Blue #718690 · C 0.029"></span>
               <span style="background: #9aada0" title="Pale Celadon #9AADA0 · C 0.028"></span>
@@ -415,6 +614,55 @@
                 <span style="background: oklch(0.729 0.028 156)"></span>
                 <span style="background: oklch(0.821 0.05 82)"></span>
               </div>
+              <table class="site-pal__values">
+                <tr>
+                  <th>L C H</th>
+                  <th data-zh="深色">dark</th>
+                  <th data-zh="浅色">light</th>
+                </tr>
+                <tr data-token="--f-bg" data-values="oklch(0.237 0.007 67) / oklch(0.924 0.025 83)">
+                  <th><code>bg</code></th>
+                  <td>0.237 0.007 67</td>
+                  <td>0.924 0.025 83</td>
+                </tr>
+                <tr data-token="--f-fg" data-values="oklch(0.924 0.025 83) / oklch(0.387 0.014 72)">
+                  <th><code>fg</code></th>
+                  <td>0.924 0.025 83</td>
+                  <td>0.387 0.014 72</td>
+                </tr>
+                <tr
+                  data-token="--f-accent"
+                  data-values="oklch(0.802 0.024 228) / oklch(0.488 0.032 230)"
+                >
+                  <th><code>accent</code></th>
+                  <td>0.802 0.024 228</td>
+                  <td>0.488 0.032 230</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-1"
+                  data-values="oklch(0.767 0.026 229) / oklch(0.607 0.029 228)"
+                >
+                  <th><code>pigment-1</code></th>
+                  <td>0.767 0.026 229</td>
+                  <td>0.607 0.029 228</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-2"
+                  data-values="oklch(0.808 0.027 156) / oklch(0.729 0.028 156)"
+                >
+                  <th><code>pigment-2</code></th>
+                  <td>0.808 0.027 156</td>
+                  <td>0.729 0.028 156</td>
+                </tr>
+                <tr
+                  data-token="--f-pigment-3"
+                  data-values="oklch(0.798 0.051 84) / oklch(0.821 0.05 82)"
+                >
+                  <th><code>pigment-3</code></th>
+                  <td>0.798 0.051 84</td>
+                  <td>0.821 0.05 82</td>
+                </tr>
+              </table>
             </div>
           </div>
         </div>
@@ -469,12 +717,13 @@
           </li>
         </ul>
         <p
-          data-zh="暖色的纸比 facet 默认的底色更靠近中间亮度，所以在任何色板里，语法色、图表色和数量色阶都往远离纸的方向挪一步（浅色主题更深，图表色在深色主题更亮）。色相和饱和度不变，语法色保持 4.5:1，图表色 3:1，色阶最淡的一级 2:1。"
+          data-zh="暖色的纸比 facet 默认的底色更靠近中间亮度，所以在任何色板里，语法色、图表色和数量色阶都往远离纸的方向挪一步（浅色主题更深，图表色在深色主题更亮）。色相和饱和度不变，语法色保持 4.5:1，图表色 3:1，色阶最淡的一级 2:1。色阶的饱和度最高 0.11，每一级都在 sRGB 之内。"
         >
           Warm paper sits closer to the middle than facet's default grounds. So in every palette,
           the syntax colors, chart colors and magnitude ramp move one step away from the paper
           (darker on light, and chart colors lighter on dark). Hues and chroma stay the same; syntax
-          colors keep 4.5:1, chart colors 3:1, and the faintest ramp step 2:1.
+          colors keep 4.5:1, chart colors 3:1, and the faintest ramp step 2:1. The ramp's chroma
+          stops at 0.11, so every step stays inside sRGB.
         </p>
       </section>
 

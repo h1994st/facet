@@ -10,6 +10,7 @@ from checks import (
     contrast,
     contrast_in_place,
     contrast_on,
+    in_srgb,
     no_hscroll,
 )
 
@@ -201,16 +202,26 @@ def test_pigments_default_to_the_accent(page_factory, site_url):
 
 
 @pytest.mark.parametrize("theme", ["dark", "light"])
-def test_sequence_steps_stay_distinct_in_vermilion(page_factory, site_url, theme):
-    page = page_factory(theme=theme, palette="vermilion")
+@pytest.mark.parametrize("palette", PALETTES)
+def test_palette_ramp_steps_show_unclipped(page_factory, site_url, theme, palette):
+    # Every step of the magnitude ramp lies inside sRGB, so no step is clipped toward its
+    # neighbor, and the five steps paint five different colors.
+    page = page_factory(theme=theme, palette=palette)
     page.goto(f"{site_url}/color.html")
     steps = page.evaluate(
         "[1,2,3,4,5].map(i => { const e = document.createElement('i');"
         " e.style.background = `var(--f-seq-${i})`; document.body.append(e);"
         " return getComputedStyle(e).backgroundColor; })"
     )
-    assert len(set(steps)) == 5, steps
-    assert all(s.startswith("oklch(") for s in steps), steps
+    assert all(in_srgb(s) for s in steps), steps
+    painted = page.evaluate(
+        """(cs) => cs.map(c => {
+          const x = document.createElement('canvas').getContext('2d');
+          x.fillStyle = c; x.fillRect(0, 0, 1, 1);
+          return [...x.getImageData(0, 0, 1, 1).data]; })""",
+        steps,
+    )
+    assert len({tuple(p) for p in painted}) == 5, painted
 
 
 def test_toolbar_sets_and_saves_choices(page_factory, site_url):
@@ -872,3 +883,38 @@ def test_code_block_options(page_factory, site_url, width, lang):
         )
         == "ellipsis"
     )
+
+
+VALUE_TOKENS = ["--f-bg", "--f-fg", "--f-accent", "--f-pigment-1", "--f-pigment-2", "--f-pigment-3"]
+
+
+@pytest.mark.parametrize("palette", PALETTES)
+def test_color_page_lists_each_palette_value(page_factory, site_url, palette):
+    # The values printed on color.html are the ones the palette really sets, in both themes.
+    for i, theme in enumerate(["dark", "light"]):
+        page = page_factory(theme=theme, palette=palette)
+        page.goto(f"{site_url}/color.html")
+        for token in VALUE_TOKENS:
+            listed = page.evaluate(
+                f'document.querySelector(\'[data-palette-tile="{palette}"] '
+                f"[data-token=\"{token}\"]')?.dataset.values ?? ''"
+            )
+            pair = listed.split(" / ")
+            assert len(pair) == 2, (palette, token, listed)
+            real = page.evaluate(
+                f"getComputedStyle(document.documentElement).getPropertyValue('{token}').trim()"
+            )
+            assert pair[i] == real, (palette, theme, token)
+
+
+@pytest.mark.parametrize("width", [390, 860, 1280])
+def test_palette_value_tables_fit_their_tiles(page_factory, site_url, width):
+    page = page_factory()
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(f"{site_url}/color.html")
+    over = page.evaluate(
+        """[...document.querySelectorAll('.site-pal__values')].map(t =>
+          t.getBoundingClientRect().right
+          - t.closest('.site-tile').getBoundingClientRect().right)"""
+    )
+    assert len(over) == 5 and max(over) <= 0, over

@@ -69,7 +69,8 @@ rules (`[hidden]`, the reduced-motion block); keep it to those two.
   marks, never text. The status colors are one mineral set in every palette: malachite, yellow
   ochre, vermilion and azurite. Warm paper sits nearer the middle than the default grounds, so in
   palettes the syntax, chart and magnitude-ramp colors move one lightness step away from it; test
-  every palette with the same contrast checks as the default.
+  every palette with the same contrast checks as the default. Fixed dark grounds and inks in layouts
+  take their hue from `--f-neutral-hue` (260 by default), never a literal hue.
 - **Bilingual.** Test every component in English and Chinese (`lang="zh-Hans"`); never assume Latin
   widths. Chinese gets its own line-height, `letter-spacing: 0` and breaks between any two
   characters; never `word-break: keep-all`.
