@@ -5,7 +5,7 @@ from itertools import pairwise
 from pathlib import Path
 
 import pytest
-from checks import TO_RGB, _lum, contrast, no_hscroll
+from checks import PALETTES, TO_RGB, _lum, contrast, no_hscroll
 
 ROOT = Path(__file__).resolve().parents[1]
 FACET = "import('/dist/js/facet.js')"
@@ -49,13 +49,15 @@ def rgb(page, colors):
     return page.evaluate(f"(cs) => cs.map(c => ({TO_RGB})(c))", colors)
 
 
+@pytest.mark.parametrize("palette", [None, *PALETTES])
 @pytest.mark.parametrize("theme", ["dark", "light"])
-def test_series_tokens_and_their_contrast(page_factory, site_url, theme):
-    page = page_factory(theme=theme)
+def test_series_tokens_and_their_contrast(page_factory, site_url, theme, palette):
+    page = page_factory(theme=theme, palette=palette)
     page.goto(f"{site_url}/components.html")
     names = [f"--f-chart-{i}" for i in range(1, 6)]
     got = page.evaluate(RESOLVE, names)
-    assert got == SERIES[theme]
+    if palette is None:
+        assert got == SERIES[theme]
     # Every mark keeps 3:1 against the chart surface.
     surface = rgb(page, page.evaluate(RESOLVE, ["--f-bg-2"]))[0]
     for name, color in zip(names, rgb(page, got), strict=True):
@@ -63,11 +65,14 @@ def test_series_tokens_and_their_contrast(page_factory, site_url, theme):
 
 
 @pytest.mark.parametrize("theme", ["dark", "light"])
-@pytest.mark.parametrize("accent", [None, "rose", "moss", "teal"])
+@pytest.mark.parametrize(
+    "accent, palette",
+    [(None, None), ("rose", None), ("moss", None), ("teal", None)] + [(None, p) for p in PALETTES],
+)
 def test_magnitude_ramp_follows_the_accent_and_reads_as_a_ramp(
-    page_factory, site_url, theme, accent
+    page_factory, site_url, theme, accent, palette
 ):
-    page = page_factory(theme=theme, accent=accent)
+    page = page_factory(theme=theme, accent=accent, palette=palette)
     page.goto(f"{site_url}/components.html")
     names = [f"--f-seq-{i}" for i in range(1, 6)]
     ramp = page.evaluate(RESOLVE, names)
@@ -101,14 +106,33 @@ def test_magnitude_ramp_falls_back_to_slate(page_factory, site_url):
     assert page.evaluate(RESOLVE, ["--f-seq-1"]) == ["oklch(0.48 0.06 255)"]
 
 
+# The mineral palettes' neutrals: paper, surface, ink, lines and the text on fills.
+PALETTE_NEUTRALS = (
+    "--f-bg",
+    "--f-bg-2",
+    "--f-surface",
+    "--f-fg",
+    "--f-fg-2",
+    "--f-fg-3",
+    "--f-line",
+    "--f-line-2",
+    "--f-accent-contrast",
+    "--f-on-accent-deep",
+)
+
+
 def test_chroma_stays_low_outside_the_chart_series():
-    # Facet's colors stay at chroma 0.08 or below; only the series colors may reach 0.105.
+    # The muted family stays at chroma 0.08 or below; only the series colors may reach 0.105. The
+    # mineral palettes allow 0.14 for pigments and 0.03 for their neutrals.
     for path in sorted((ROOT / "src/css").rglob("*.css")):
         css = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
         for decl in re.findall(r"([\w-]+)\s*:([^;{}]*)", css):
             name, value = decl
             for c in re.findall(r"oklch\([\d.]+ ([\d.]+) [\d.]+", value):
-                cap = 0.105 if name.startswith("--f-chart-") else 0.08
+                if path.name == "25-palettes.css":
+                    cap = 0.03 if name in PALETTE_NEUTRALS else 0.14
+                else:
+                    cap = 0.105 if name.startswith("--f-chart-") else 0.08
                 assert float(c) <= cap, (path.name, name, c)
 
 

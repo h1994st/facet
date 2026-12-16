@@ -1,7 +1,18 @@
+import json
 from pathlib import Path
 
 import pytest
-from checks import TO_RGB, _lum, cat_text_overlaps, contrast, contrast_on, no_hscroll
+from checks import (
+    PALETTES,
+    TO_RGB,
+    _lum,
+    cat_text_overlaps,
+    contrast,
+    contrast_in_place,
+    contrast_on,
+    in_srgb,
+    no_hscroll,
+)
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 # Every reference-site page except the test fixtures; the symlinked dist/ and assets/ are skipped.
@@ -50,6 +61,7 @@ def test_page(page_factory, site_url, path):
 
     assert page.locator("header.site-bar").count() == 1
     assert page.locator(".site-bar .site-dot").count() == len(ACCENTS)
+    assert page.locator('.site-bar button[data-k="palette"]').count() == len(PALETTES)
     current = page.locator('.site-bar a[aria-current="page"]')
     expected = 1 if path in LINKED or path.startswith("layouts/") else 0
     assert current.count() == expected, path
@@ -120,6 +132,98 @@ def test_every_accent_is_readable(page_factory, site_url, theme):
         assert contrast(page, "main a") >= 4.5, accent
 
 
+ROOT_STATE = "[document.documentElement.dataset.accent, document.documentElement.dataset.palette]"
+
+
+def test_palette_and_accent_are_exclusive(page_factory, site_url):
+    page = page_factory()
+    page.goto(f"{site_url}/index.html")
+    pick(page, "accent", "rose")
+    pick(page, "palette", "vermilion")
+    assert page.evaluate(ROOT_STATE) == [None, "vermilion"]
+    saved = page.evaluate("JSON.parse(localStorage.getItem('facet-site'))")
+    assert (saved["accent"], saved["palette"]) == ("", "vermilion")
+    pick(page, "accent", "teal")
+    assert page.evaluate(ROOT_STATE) == ["teal", None]
+
+
+@pytest.mark.parametrize(
+    "query, saved",
+    [("palette=celadon&accent=rose", None), ("", {"accent": "rose", "palette": "celadon"})],
+)
+def test_palette_wins_over_accent(page_factory, site_url, query, saved):
+    page = page_factory()
+    if saved:
+        page.add_init_script(f"localStorage.setItem('facet-site', '{json.dumps(saved)}')")
+    page.goto(f"{site_url}/index.html?{query}")
+    assert page.evaluate(ROOT_STATE) == [None, "celadon"]
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+@pytest.mark.parametrize("palette", PALETTES)
+def test_every_palette_is_readable(page_factory, site_url, palette, theme):
+    page = page_factory(theme=theme, palette=palette)
+    page.goto(f"{site_url}/components.html")
+    assert page.evaluate("document.documentElement.dataset.palette") == palette
+    assert contrast(page, "main p:not(.f-kicker)") >= 4.5
+    assert contrast(page, "main a") >= 4.5
+    assert contrast_on(page, ".f-btn--primary") >= 4.5
+    for status in ("success", "warning", "danger", "info"):
+        assert contrast_in_place(page, f".f-alert--{status} .f-alert__title") >= 4.5, status
+    assert contrast(page, ".f-code .f-syn-keyword", ".f-code") >= 4.5
+    page.goto(f"{site_url}/color.html")
+    assert contrast(page, ".f-meta") >= 4.5
+
+
+def test_palette_changes_the_page_and_beats_the_accent(page_factory, site_url):
+    page = page_factory(theme="light")
+    page.goto(f"{site_url}/index.html")
+    before = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    page.evaluate(
+        "document.documentElement.dataset.accent = 'rose';"
+        "document.documentElement.dataset.palette = 'vermilion'"
+    )
+    bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    accent = page.evaluate(
+        "getComputedStyle(document.documentElement).getPropertyValue('--f-accent')"
+    )
+    assert bg != before
+    assert accent.strip().endswith(" 33)")  # the vermilion hue, not rose's 15
+
+
+def test_pigments_default_to_the_accent(page_factory, site_url):
+    page = page_factory(accent="moss")
+    page.goto(f"{site_url}/index.html")
+    values = page.evaluate(
+        "['--f-accent','--f-pigment-1','--f-pigment-2','--f-pigment-3']"
+        ".map(n => getComputedStyle(document.body).getPropertyValue(n).trim())"
+    )
+    assert len(set(values)) == 1
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+@pytest.mark.parametrize("palette", PALETTES)
+def test_palette_ramp_steps_show_unclipped(page_factory, site_url, theme, palette):
+    # Every step of the magnitude ramp lies inside sRGB, so no step is clipped toward its
+    # neighbor, and the five steps paint five different colors.
+    page = page_factory(theme=theme, palette=palette)
+    page.goto(f"{site_url}/color.html")
+    steps = page.evaluate(
+        "[1,2,3,4,5].map(i => { const e = document.createElement('i');"
+        " e.style.background = `var(--f-seq-${i})`; document.body.append(e);"
+        " return getComputedStyle(e).backgroundColor; })"
+    )
+    assert all(in_srgb(s) for s in steps), steps
+    painted = page.evaluate(
+        """(cs) => cs.map(c => {
+          const x = document.createElement('canvas').getContext('2d');
+          x.fillStyle = c; x.fillRect(0, 0, 1, 1);
+          return [...x.getImageData(0, 0, 1, 1).data]; })""",
+        steps,
+    )
+    assert len({tuple(p) for p in painted}) == 5, painted
+
+
 def test_toolbar_sets_and_saves_choices(page_factory, site_url):
     page = page_factory()
     page.goto(f"{site_url}/index.html")
@@ -133,7 +237,7 @@ def test_toolbar_sets_and_saves_choices(page_factory, site_url):
         "rose",
     ]
     saved = page.evaluate("JSON.parse(localStorage.getItem('facet-site'))")
-    assert saved == {"theme": "light", "lang": "zh", "accent": "rose"}
+    assert saved == {"theme": "light", "lang": "zh", "accent": "rose", "palette": ""}
     assert page.evaluate("localStorage.getItem('facet-theme')") == "light"
 
 
@@ -166,7 +270,7 @@ def test_saved_theme_applies_before_first_paint(page_factory, site_url):
 
 def test_bogus_choices_are_ignored(page_factory, site_url):
     page = page_factory()
-    page.goto(f"{site_url}/index.html?theme=bogus&accent=zzz&lang=xx")
+    page.goto(f"{site_url}/index.html?theme=bogus&accent=zzz&lang=xx&palette=qqq")
     root = "document.documentElement"
     assert page.evaluate(f"[{root}.dataset.theme, {root}.lang, {root}.dataset.accent]") == [
         "dark",
@@ -177,12 +281,15 @@ def test_bogus_choices_are_ignored(page_factory, site_url):
         "[localStorage.getItem('facet-site'), localStorage.getItem('facet-theme')].join('|')"
     )
     assert "bogus" not in stored and "zzz" not in stored and "xx" not in stored.replace("xxx", "")
+    assert "qqq" not in stored
+    assert page.evaluate("document.documentElement.dataset.palette") is None
 
 
 def test_bogus_saved_values_are_ignored(page_factory, site_url):
     page = page_factory()
     page.add_init_script(
-        "localStorage.setItem('facet-site', JSON.stringify({theme:'x', lang:'y', accent:'z'}));"
+        "localStorage.setItem('facet-site',"
+        " JSON.stringify({theme:'x', lang:'y', accent:'z', palette:'q'}));"
         "localStorage.setItem('facet-theme', 'nope')"
     )
     page.goto(f"{site_url}/index.html")
@@ -192,6 +299,7 @@ def test_bogus_saved_values_are_ignored(page_factory, site_url):
         "en",
         None,
     ]
+    assert page.evaluate(f"{root}.dataset.palette") is None
 
 
 def test_reference_site_defaults_to_auto(browser, site_url):
@@ -383,7 +491,7 @@ def test_site_css_can_resize_footer_cats(page_factory, site_url):
     assert page.evaluate("getComputedStyle(document.querySelector('.cat')).width") == "90px"
 
 
-@pytest.mark.parametrize("accent", [None, "rose"])
+@pytest.mark.parametrize("accent", [None, "accent=rose", "palette=vermilion"])
 def test_theme_switch_picks_one_value_per_mode(browser, site_url, accent):
     # Every mode resolves to exactly the dark or the light values: auto follows the system and
     # print is always light.
@@ -392,7 +500,7 @@ def test_theme_switch_picks_one_value_per_mode(browser, site_url, accent):
         try:
             page = ctx.new_page()
             page.emulate_media(media=media)
-            query = f"theme={theme}" + (f"&accent={accent}" if accent else "")
+            query = f"theme={theme}" + (f"&{accent}" if accent else "")
             page.goto(f"{site_url}/components.html?{query}")
             return page.evaluate(
                 "[document.body, document.querySelector('.f-btn--primary')]"
@@ -534,9 +642,12 @@ def test_neutral_surfaces(page_factory, site_url, theme, expected):
     assert got == expected
 
 
+@pytest.mark.parametrize("palette", [None, *PALETTES])
 @pytest.mark.parametrize("theme", ["dark", "light"])
-def test_secondary_text_tokens_are_readable_on_every_neutral(page_factory, site_url, theme):
-    page = page_factory(theme=theme)
+def test_secondary_text_tokens_are_readable_on_every_neutral(
+    page_factory, site_url, theme, palette
+):
+    page = page_factory(theme=theme, palette=palette)
     page.goto(f"{site_url}/components.html")
     rgb = page.evaluate(
         f"""(() => {{
@@ -772,3 +883,38 @@ def test_code_block_options(page_factory, site_url, width, lang):
         )
         == "ellipsis"
     )
+
+
+VALUE_TOKENS = ["--f-bg", "--f-fg", "--f-accent", "--f-pigment-1", "--f-pigment-2", "--f-pigment-3"]
+
+
+@pytest.mark.parametrize("palette", PALETTES)
+def test_color_page_lists_each_palette_value(page_factory, site_url, palette):
+    # The values printed on color.html are the ones the palette really sets, in both themes.
+    for i, theme in enumerate(["dark", "light"]):
+        page = page_factory(theme=theme, palette=palette)
+        page.goto(f"{site_url}/color.html")
+        for token in VALUE_TOKENS:
+            listed = page.evaluate(
+                f'document.querySelector(\'[data-palette-tile="{palette}"] '
+                f"[data-token=\"{token}\"]')?.dataset.values ?? ''"
+            )
+            pair = listed.split(" / ")
+            assert len(pair) == 2, (palette, token, listed)
+            real = page.evaluate(
+                f"getComputedStyle(document.documentElement).getPropertyValue('{token}').trim()"
+            )
+            assert pair[i] == real, (palette, theme, token)
+
+
+@pytest.mark.parametrize("width", [390, 860, 1280])
+def test_palette_value_tables_fit_their_tiles(page_factory, site_url, width):
+    page = page_factory()
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(f"{site_url}/color.html")
+    over = page.evaluate(
+        """[...document.querySelectorAll('.site-pal__values')].map(t =>
+          t.getBoundingClientRect().right
+          - t.closest('.site-tile').getBoundingClientRect().right)"""
+    )
+    assert len(over) == 5 and max(over) <= 0, over

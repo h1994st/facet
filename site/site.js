@@ -1,8 +1,9 @@
 // Toolbar for the reference site (not part of facet itself). Load it as a classic script in the
 // <head>: it applies the saved theme, language and accent before first paint, then builds the
 // toolbar once the page has parsed. Choices persist in localStorage["facet-site"] as
-// {theme, lang, accent}; the theme toggle's own "facet-theme" value takes precedence over the
-// theme saved here. URL parameters (?theme=light&lang=zh&accent=rose) override and are remembered.
+// {theme, lang, accent, palette}; the theme toggle's own "facet-theme" value takes precedence over
+// the theme saved here. URL parameters (?theme=light&lang=zh&accent=rose) override and are
+// remembered. A palette and an accent exclude each other: when both are given, the palette wins.
 // Bilingual text: any element with a data-zh attribute shows that (as HTML) in Chinese and its
 // original content in English. On the published site each language has its own URL (the Chinese
 // copy lives under zh/, written by scripts/site_meta.py, which marks <html data-site-lang>); there
@@ -39,6 +40,14 @@
     ["heather", "Heather", "石南"],
     ["graphite", "Graphite", "石墨"],
   ];
+  // The mineral palettes (data-palette); their swatches are drawn in site.css.
+  var PALETTES = [
+    ["azurite", "Azurite", "石青"],
+    ["malachite", "Malachite", "石绿"],
+    ["turquoise", "Turquoise", "松石"],
+    ["vermilion", "Vermilion", "朱砂"],
+    ["celadon", "Celadon", "青瓷"],
+  ];
 
   function get(key) {
     try {
@@ -58,6 +67,9 @@
   var ACCENT_NAMES = ACCENTS.map(function (a) {
     return a[0];
   });
+  var PALETTE_NAMES = PALETTES.map(function (p) {
+    return p[0];
+  });
   // A value outside the allowed set is ignored, so a bogus one is never applied or saved.
   function pick(value, allowed) {
     return allowed.indexOf(value) >= 0 ? value : null;
@@ -75,12 +87,14 @@
     theme: pick(get(THEME_KEY), THEMES) || pick(saved.theme, THEMES) || "auto",
     lang: pick(saved.lang, LANGS) || "en",
     accent: pick(saved.accent, ACCENT_NAMES) || "",
+    palette: pick(saved.palette, PALETTE_NAMES) || "",
   };
   var params = new URLSearchParams(location.search);
   var fromUrl = {
     theme: pick(params.get("theme"), THEMES),
     lang: pick(params.get("lang"), LANGS),
     accent: pick(params.get("accent"), ACCENT_NAMES),
+    palette: pick(params.get("palette"), PALETTE_NAMES),
   };
   var overridden = false;
   Object.keys(fromUrl).forEach(function (k) {
@@ -89,6 +103,9 @@
       overridden = true;
     }
   });
+  // An accent from the URL replaces a saved palette, unless the URL also names a palette.
+  if (fromUrl.accent && !fromUrl.palette) state.palette = "";
+  if (state.palette) state.accent = "";
   if (SITE_LANG) state.lang = SITE_LANG;
   if (overridden) save();
 
@@ -101,6 +118,9 @@
     ROOT.dataset.theme = state.theme;
     ROOT.lang = state.lang === "zh" ? "zh-Hans" : "en";
     if (state.accent) ROOT.dataset.accent = state.accent;
+    else delete ROOT.dataset.accent;
+    if (state.palette) ROOT.dataset.palette = state.palette;
+    else delete ROOT.dataset.palette;
   }
   applyRoot();
 
@@ -181,6 +201,17 @@
         '"></button>'
       );
     }).join("");
+    var palettes = PALETTES.map(function (p) {
+      return (
+        '<button type="button" class="site-palette" data-k="palette" data-v="' +
+        p[0] +
+        '" title="' +
+        p[1] +
+        '" aria-label="' +
+        p[1] +
+        '"></button>'
+      );
+    }).join("");
     bar.innerHTML =
       '<a class="site-bar__brand" href="' +
       BASE +
@@ -201,12 +232,17 @@
       ]) +
       '<span class="site-dots" role="group" aria-label="Accent">' +
       dots +
+      "</span>" +
+      '<span class="site-palettes" role="group" aria-label="Palette">' +
+      palettes +
       "</span></span>";
     document.body.prepend(bar);
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-k]");
       if (!b) return;
       state[b.dataset.k] = b.dataset.v;
+      if (b.dataset.k === "accent") state.palette = "";
+      if (b.dataset.k === "palette") state.accent = "";
       save();
       if (b.dataset.k === "lang" && SITE_LANG && b.dataset.v !== SITE_LANG) {
         var page = here.replace(/index\.html$/, "");

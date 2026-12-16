@@ -49,16 +49,28 @@ rules (`[hidden]`, the reduced-motion block); keep it to those two.
   system. A themed token is one declaration in `10-tokens.css`,
   `var(--f-unless-light, <dark>) var(--f-unless-dark, <light>)`: never a per-theme block, never a
   token for one theme only.
-- **Low saturation.** In OKLCH, accents at chroma 0.08 or below, neutrals 0.02 or below; no
-  saturated hues anywhere, illustrations and semantic colors included. One exception: the chart
-  series colors (`--f-chart-*`), on data marks only, at chroma 0.105, the least a series hue needs
-  to stay distinct; record and validate any change on `site/color.html`.
+- **Low saturation** (the muted family: the default neutrals and the accents). In OKLCH, accents at
+  chroma 0.08 or below, neutrals 0.02 or below; no saturated hues anywhere, illustrations and
+  semantic colors included. The mineral palettes have their own limits (below). One exception: the
+  chart series colors (`--f-chart-*`), on data marks only, at chroma 0.105, the least a series hue
+  needs to stay distinct; record and validate any change on `site/color.html`.
 - **Accents** vary by hue only: `oklch(0.76 0.06 H)` dark, `oklch(0.52 0.07 H)` light; never raise
   chroma or change lightness to stand out. A new one takes a free hue at least 30° from the others
   on `site/color.html` (record it there), guided by the project's imagery; a family of related sites
   may share one. When hues run out, add near-neutrals (chroma 0.02 dark, 0.025 light, 70° apart).
   Status colors reuse Moss, Ochre, Rose and Slate, so alerts always carry an icon and a label.
   Components read the accent from a custom property, never a site's color.
+- **Mineral palettes** (`data-palette`, `src/css/25-palettes.css`) are the second family: full
+  palettes from the Dunhuang mineral pigments, with warm paper, ink and three pigments. A palette
+  sets every color token, so `data-accent` has no effect beside it. Pigments are at chroma 0.14 or
+  below; paper, surface, ink and lines are at 0.03 or below. Lightness comes from the source
+  pigment; change it only for contrast, and record the change on `site/color.html`. A new palette
+  comes from a real pigment set; record its source colors there. `--f-pigment-1/2/3` are fills and
+  marks, never text. The status colors are one mineral set in every palette: malachite, yellow
+  ochre, vermilion and azurite. Warm paper sits nearer the middle than the default grounds, so in
+  palettes the syntax, chart and magnitude-ramp colors move one lightness step away from it; test
+  every palette with the same contrast checks as the default. Fixed dark grounds and inks in layouts
+  take their hue from `--f-neutral-hue` (260 by default), never a literal hue.
 - **Bilingual.** Test every component in English and Chinese (`lang="zh-Hans"`); never assume Latin
   widths. Chinese gets its own line-height, `letter-spacing: 0` and breaks between any two
   characters; never `word-break: keep-all`.

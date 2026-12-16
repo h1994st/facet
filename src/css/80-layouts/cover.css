@@ -7,7 +7,7 @@
     align-items: end;
     min-height: 100svh;
     overflow: hidden;
-    background: oklch(0.2 0.012 260);
+    background: oklch(0.2 0.012 var(--f-neutral-hue));
     color: #fff;
     /* Media is dark in both themes, so components on it read the on-media tones. */
     --f-fg: #fff;

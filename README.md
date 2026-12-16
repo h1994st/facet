@@ -7,8 +7,9 @@
 facet is a shared design language for a family of websites: design tokens, components and fifteen
 page layouts in plain CSS and a little vanilla JavaScript, with no build step. Each site picks its
 own accent and shares everything else, so every site is one facet of the same identity, cut from the
-same glass. Dark-first with a full light theme, low in saturation, and bilingual in English and
-Chinese.
+same glass. Dark-first with a full light theme, and bilingual in English and Chinese. Colors come in
+two families: muted accents on cool grays, and five full palettes from the Dunhuang mineral
+pigments.
 
 **[Docs and live examples](https://shengtuo.me/facet/)** ·
 [Layouts](https://shengtuo.me/facet/layouts/) ·
@@ -53,6 +54,10 @@ Link the stylesheet and the optional script from jsDelivr, pinned to a tag, and 
 
 <!-- x-release-please-end -->
 <!-- prettier-ignore-end -->
+
+For a mineral palette in place of an accent, set `data-palette` (`azurite`, `malachite`,
+`turquoise`, `vermilion` or `celadon`). It sets the paper, ink and pigments of the whole page:
+`<html lang="en" data-palette="vermilion">`.
 
 jsDelivr is unreliable in mainland China. For sites aimed there, vendor facet as a git submodule and
 serve `vendor/facet/dist/` with the site:

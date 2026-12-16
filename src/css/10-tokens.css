@@ -65,6 +65,14 @@
       var(--f-unless-dark, oklch(0.52 0.07 255));
     --f-accent-contrast: var(--f-unless-light, oklch(0.15 0.012 260)) var(--f-unless-dark, #fff);
     --f-accent-soft: color-mix(in oklch, var(--f-accent) 16%, transparent);
+    /* The three pigments of a mineral palette (25-palettes.css), for fills and marks, never text.
+       Without a palette each one is the accent, so site CSS can use them in every family. */
+    --f-pigment-1: var(--f-accent);
+    --f-pigment-2: var(--f-accent);
+    --f-pigment-3: var(--f-accent);
+    /* The hue of the fixed dark grounds and inks in layouts (panels, cover, deck). Cool by
+       default; a mineral palette sets its own. */
+    --f-neutral-hue: 260;
     /* A deep shade of the accent for filled cards (.f-hero), the same in both themes. These are
        Slate, for browsers without relative colors; the @supports block below derives them from
        the accent. */

@@ -8,7 +8,7 @@
      it as a color: {"c": "var(--f-deck-ink)"}. */
   .f-deck {
     --f-deck-ink: #e8ebf2;
-    --f-deck-ink: light-dark(oklch(0.45 0.02 260), #e8ebf2);
+    --f-deck-ink: light-dark(oklch(0.45 0.02 var(--f-neutral-hue)), #e8ebf2);
   }
 
   .f-deck__slide {

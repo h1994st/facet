@@ -1,5 +1,8 @@
 """In-page checks shared by the browser tests."""
 
+import math
+import re
+
 # Composites the color over an opaque backdrop so translucent colors resolve to what is seen.
 TO_RGB = """
 (c, backdrop) => { const x = document.createElement('canvas').getContext('2d');
@@ -109,3 +112,23 @@ def contrast_in_place(page, selector):
     )
     a, b = sorted([_lum(fg), _lum(bg)], reverse=True)
     return (a + 0.05) / (b + 0.05)
+
+
+# The mineral palettes (data-palette), in the order of src/css/25-palettes.css.
+PALETTES = ["azurite", "malachite", "turquoise", "vermilion", "celadon"]
+
+
+def in_srgb(color):
+    """Whether an oklch(L C H) string is inside sRGB, so the browser shows it unclipped."""
+
+    lig, chroma, hue = map(float, re.match(r"oklch\(([\d.]+) ([\d.]+) ([\d.]+)", color).groups())
+    a, b = chroma * math.cos(math.radians(hue)), chroma * math.sin(math.radians(hue))
+    l_ = (lig + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m_ = (lig - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s_ = (lig - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    rgb = (
+        4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s_,
+        -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s_,
+        -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076147010 * s_,
+    )
+    return all(-0.002 <= v <= 1.002 for v in rgb)
