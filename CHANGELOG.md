@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.11](https://github.com/h1994st/facet/compare/v0.1.10...v0.1.11) (2026-12-16)
+
+
+### Features
+
+* add the mineral palettes ([#39](https://github.com/h1994st/facet/issues/39)) ([36dbc84](https://github.com/h1994st/facet/commit/36dbc84df111705bfdee27b64cee7aadf9a616a1))
+
 ## [0.1.10](https://github.com/h1994st/facet/compare/v0.1.9...v0.1.10) (2026-11-20)
 
 
