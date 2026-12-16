@@ -101,14 +101,33 @@ def test_magnitude_ramp_falls_back_to_slate(page_factory, site_url):
     assert page.evaluate(RESOLVE, ["--f-seq-1"]) == ["oklch(0.48 0.06 255)"]
 
 
+# The mineral palettes' neutrals: paper, surface, ink, lines and the text on fills.
+PALETTE_NEUTRALS = (
+    "--f-bg",
+    "--f-bg-2",
+    "--f-surface",
+    "--f-fg",
+    "--f-fg-2",
+    "--f-fg-3",
+    "--f-line",
+    "--f-line-2",
+    "--f-accent-contrast",
+    "--f-on-accent-deep",
+)
+
+
 def test_chroma_stays_low_outside_the_chart_series():
-    # Facet's colors stay at chroma 0.08 or below; only the series colors may reach 0.105.
+    # The muted family stays at chroma 0.08 or below; only the series colors may reach 0.105. The
+    # mineral palettes allow 0.14 for pigments and 0.03 for their neutrals.
     for path in sorted((ROOT / "src/css").rglob("*.css")):
         css = re.sub(r"/\*.*?\*/", "", path.read_text(), flags=re.S)
         for decl in re.findall(r"([\w-]+)\s*:([^;{}]*)", css):
             name, value = decl
             for c in re.findall(r"oklch\([\d.]+ ([\d.]+) [\d.]+", value):
-                cap = 0.105 if name.startswith("--f-chart-") else 0.08
+                if path.name == "25-palettes.css":
+                    cap = 0.03 if name in PALETTE_NEUTRALS else 0.14
+                else:
+                    cap = 0.105 if name.startswith("--f-chart-") else 0.08
                 assert float(c) <= cap, (path.name, name, c)
 
 

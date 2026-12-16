@@ -2,7 +2,15 @@ import json
 from pathlib import Path
 
 import pytest
-from checks import TO_RGB, _lum, cat_text_overlaps, contrast, contrast_on, no_hscroll
+from checks import (
+    TO_RGB,
+    _lum,
+    cat_text_overlaps,
+    contrast,
+    contrast_in_place,
+    contrast_on,
+    no_hscroll,
+)
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 # Every reference-site page except the test fixtures; the symlinked dist/ and assets/ are skipped.
@@ -148,6 +156,61 @@ def test_palette_wins_over_accent(page_factory, site_url, query, saved):
         page.add_init_script(f"localStorage.setItem('facet-site', '{json.dumps(saved)}')")
     page.goto(f"{site_url}/index.html?{query}")
     assert page.evaluate(ROOT_STATE) == [None, "celadon"]
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+@pytest.mark.parametrize("palette", PALETTES)
+def test_every_palette_is_readable(page_factory, site_url, palette, theme):
+    page = page_factory(theme=theme, palette=palette)
+    page.goto(f"{site_url}/components.html")
+    assert page.evaluate("document.documentElement.dataset.palette") == palette
+    assert contrast(page, "main p:not(.f-kicker)") >= 4.5
+    assert contrast(page, "main a") >= 4.5
+    assert contrast_on(page, ".f-btn--primary") >= 4.5
+    for status in ("success", "warning", "danger", "info"):
+        assert contrast_in_place(page, f".f-alert--{status} .f-alert__title") >= 4.5, status
+    assert contrast(page, ".f-code .f-syn-keyword", ".f-code") >= 4.5
+    page.goto(f"{site_url}/color.html")
+    assert contrast(page, ".f-meta") >= 4.5
+
+
+def test_palette_changes_the_page_and_beats_the_accent(page_factory, site_url):
+    page = page_factory(theme="light")
+    page.goto(f"{site_url}/index.html")
+    before = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    page.evaluate(
+        "document.documentElement.dataset.accent = 'rose';"
+        "document.documentElement.dataset.palette = 'vermilion'"
+    )
+    bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    accent = page.evaluate(
+        "getComputedStyle(document.documentElement).getPropertyValue('--f-accent')"
+    )
+    assert bg != before
+    assert accent.strip().endswith(" 33)")  # the vermilion hue, not rose's 15
+
+
+def test_pigments_default_to_the_accent(page_factory, site_url):
+    page = page_factory(accent="moss")
+    page.goto(f"{site_url}/index.html")
+    values = page.evaluate(
+        "['--f-accent','--f-pigment-1','--f-pigment-2','--f-pigment-3']"
+        ".map(n => getComputedStyle(document.body).getPropertyValue(n).trim())"
+    )
+    assert len(set(values)) == 1
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+def test_sequence_steps_stay_distinct_in_vermilion(page_factory, site_url, theme):
+    page = page_factory(theme=theme, palette="vermilion")
+    page.goto(f"{site_url}/color.html")
+    steps = page.evaluate(
+        "[1,2,3,4,5].map(i => { const e = document.createElement('i');"
+        " e.style.background = `var(--f-seq-${i})`; document.body.append(e);"
+        " return getComputedStyle(e).backgroundColor; })"
+    )
+    assert len(set(steps)) == 5, steps
+    assert all(s.startswith("oklch(") for s in steps), steps
 
 
 def test_toolbar_sets_and_saves_choices(page_factory, site_url):
@@ -417,7 +480,7 @@ def test_site_css_can_resize_footer_cats(page_factory, site_url):
     assert page.evaluate("getComputedStyle(document.querySelector('.cat')).width") == "90px"
 
 
-@pytest.mark.parametrize("accent", [None, "rose"])
+@pytest.mark.parametrize("accent", [None, "accent=rose", "palette=vermilion"])
 def test_theme_switch_picks_one_value_per_mode(browser, site_url, accent):
     # Every mode resolves to exactly the dark or the light values: auto follows the system and
     # print is always light.
@@ -426,7 +489,7 @@ def test_theme_switch_picks_one_value_per_mode(browser, site_url, accent):
         try:
             page = ctx.new_page()
             page.emulate_media(media=media)
-            query = f"theme={theme}" + (f"&accent={accent}" if accent else "")
+            query = f"theme={theme}" + (f"&{accent}" if accent else "")
             page.goto(f"{site_url}/components.html?{query}")
             return page.evaluate(
                 "[document.body, document.querySelector('.f-btn--primary')]"

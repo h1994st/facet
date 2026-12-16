@@ -69,6 +69,11 @@
       var(--f-unless-dark, oklch(0.52 0.07 255));
     --f-accent-contrast: var(--f-unless-light, oklch(0.15 0.012 260)) var(--f-unless-dark, #fff);
     --f-accent-soft: color-mix(in oklch, var(--f-accent) 16%, transparent);
+    /* The three pigments of a mineral palette (25-palettes.css), for fills and marks, never text.
+       Without a palette each one is the accent, so site CSS can use them in every family. */
+    --f-pigment-1: var(--f-accent);
+    --f-pigment-2: var(--f-accent);
+    --f-pigment-3: var(--f-accent);
     /* A deep shade of the accent for filled cards (.f-hero), the same in both themes. These are
        Slate, for browsers without relative colors; the @supports block below derives them from
        the accent. */
@@ -311,6 +316,273 @@
   :root[data-accent="graphite"] {
     --f-accent: var(--f-unless-light, #d5dbe3) var(--f-unless-dark, #374151);
     --f-accent-contrast: var(--f-unless-light, #0b0d12) var(--f-unless-dark, #fff);
+  }
+}
+
+/* src/css/25-palettes.css */
+/* Mineral palettes: set data-palette on <html> for a full palette from the Dunhuang mineral
+   pigments (paper, ink and three pigments) in place of an accent. A palette sets every color token,
+   so data-accent has no effect beside it. Limits (see CLAUDE.md): pigments at chroma 0.14 or below;
+   paper, surface, ink and lines at 0.03 or below; lightness from the source pigment, changed only
+   for contrast. --f-pigment-1/2/3 are fills and marks, never text. The status colors are one
+   mineral set, the same in every palette. Each value is a dark/light pair (see 10-tokens.css). */
+@layer facet.tokens {
+  /* Azurite: Azurite Blue #315B78, Ochre Red #A64F3D, Sand Ochre #C5A16A, Warm Ivory #EAE0CE. */
+  :root[data-palette="azurite"] {
+    --f-bg: var(--f-unless-light, oklch(0.222 0.02 249)) var(--f-unless-dark, oklch(0.91 0.026 82));
+    --f-bg-2: var(--f-unless-light, oklch(0.252 0.02 249))
+      var(--f-unless-dark, oklch(0.89 0.026 82));
+    --f-surface: var(--f-unless-light, oklch(0.264 0.024 249))
+      var(--f-unless-dark, oklch(0.945 0.019 83));
+    --f-fg: var(--f-unless-light, oklch(0.91 0.026 82)) var(--f-unless-dark, oklch(0.272 0.013 72));
+    --f-fg-2: var(--f-unless-light, oklch(0.741 0.023 81))
+      var(--f-unless-dark, oklch(0.455 0.02 70));
+    --f-fg-3: var(--f-unless-light, oklch(0.691 0.023 81))
+      var(--f-unless-dark, oklch(0.505 0.02 70));
+    --f-line: var(--f-unless-light, oklch(0.339 0.029 249))
+      var(--f-unless-dark, oklch(0.843 0.03 83));
+    --f-line-2: var(--f-unless-light, oklch(0.409 0.029 249))
+      var(--f-unless-dark, oklch(0.773 0.03 83));
+    --f-accent: var(--f-unless-light, oklch(0.747 0.055 242))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-accent-contrast: var(--f-unless-light, oklch(0.222 0.02 249))
+      var(--f-unless-dark, oklch(0.945 0.019 83));
+    --f-accent-deep: var(--f-unless-light, oklch(0.454 0.067 241))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-on-accent-deep: var(--f-unless-light, oklch(0.91 0.026 82))
+      var(--f-unless-dark, oklch(0.91 0.026 82));
+    --f-pigment-1: var(--f-unless-light, oklch(0.707 0.061 242))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-pigment-2: var(--f-unless-light, oklch(0.71 0.103 36))
+      var(--f-unless-dark, oklch(0.533 0.119 33));
+    --f-pigment-3: var(--f-unless-light, oklch(0.775 0.081 79))
+      var(--f-unless-dark, oklch(0.729 0.084 77));
+    --f-success: var(--f-unless-light, oklch(0.76 0.046 164))
+      var(--f-unless-dark, oklch(0.5 0.046 164));
+    --f-warning: var(--f-unless-light, oklch(0.78 0.085 80))
+      var(--f-unless-dark, oklch(0.52 0.085 80));
+    --f-danger: var(--f-unless-light, oklch(0.72 0.125 33))
+      var(--f-unless-dark, oklch(0.52 0.135 33));
+    --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+  }
+
+  /* Malachite: Malachite Green #658777, Yellow Ochre #C4A269, Earth Brown #765343, Warm White #F0E9DB. */
+  :root[data-palette="malachite"] {
+    --f-bg: var(--f-unless-light, oklch(0.218 0.011 61)) var(--f-unless-dark, oklch(0.936 0.02 85));
+    --f-bg-2: var(--f-unless-light, oklch(0.248 0.011 61))
+      var(--f-unless-dark, oklch(0.916 0.02 85));
+    --f-surface: var(--f-unless-light, oklch(0.254 0.014 58))
+      var(--f-unless-dark, oklch(0.966 0.013 82));
+    --f-fg: var(--f-unless-light, oklch(0.936 0.02 85)) var(--f-unless-dark, oklch(0.276 0.016 59));
+    --f-fg-2: var(--f-unless-light, oklch(0.753 0.027 77))
+      var(--f-unless-dark, oklch(0.488 0.024 62));
+    --f-fg-3: var(--f-unless-light, oklch(0.703 0.027 77))
+      var(--f-unless-dark, oklch(0.523 0.024 62));
+    --f-line: var(--f-unless-light, oklch(0.318 0.019 57))
+      var(--f-unless-dark, oklch(0.867 0.03 83));
+    --f-line-2: var(--f-unless-light, oklch(0.388 0.019 57))
+      var(--f-unless-dark, oklch(0.797 0.03 83));
+    --f-accent: var(--f-unless-light, oklch(0.776 0.047 164))
+      var(--f-unless-dark, oklch(0.498 0.045 165));
+    --f-accent-contrast: var(--f-unless-light, oklch(0.218 0.011 61))
+      var(--f-unless-dark, oklch(0.966 0.013 82));
+    --f-accent-deep: var(--f-unless-light, oklch(0.5 0.042 165))
+      var(--f-unless-dark, oklch(0.5 0.042 165));
+    --f-on-accent-deep: var(--f-unless-light, oklch(0.936 0.02 85))
+      var(--f-unless-dark, oklch(0.936 0.02 85));
+    --f-pigment-1: var(--f-unless-light, oklch(0.734 0.049 165))
+      var(--f-unless-dark, oklch(0.593 0.046 164));
+    --f-pigment-2: var(--f-unless-light, oklch(0.793 0.082 82))
+      var(--f-unless-dark, oklch(0.73 0.085 80));
+    --f-pigment-3: var(--f-unless-light, oklch(0.664 0.055 49))
+      var(--f-unless-dark, oklch(0.476 0.053 46));
+    --f-success: var(--f-unless-light, oklch(0.76 0.046 164))
+      var(--f-unless-dark, oklch(0.5 0.046 164));
+    --f-warning: var(--f-unless-light, oklch(0.78 0.085 80))
+      var(--f-unless-dark, oklch(0.52 0.085 80));
+    --f-danger: var(--f-unless-light, oklch(0.72 0.125 33))
+      var(--f-unless-dark, oklch(0.52 0.135 33));
+    --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+  }
+
+  /* Turquoise: Turquoise #73A6A0, Dusty Red #B97868, Pale Apricot #DFC3A5, Chalk White #F3EBDD. */
+  :root[data-palette="turquoise"] {
+    --f-bg: var(--f-unless-light, oklch(0.235 0.018 190))
+      var(--f-unless-dark, oklch(0.943 0.021 82));
+    --f-bg-2: var(--f-unless-light, oklch(0.265 0.018 190))
+      var(--f-unless-dark, oklch(0.923 0.021 82));
+    --f-surface: var(--f-unless-light, oklch(0.274 0.022 186))
+      var(--f-unless-dark, oklch(0.972 0.013 82));
+    --f-fg: var(--f-unless-light, oklch(0.943 0.021 82)) var(--f-unless-dark, oklch(0.274 0.012 56));
+    --f-fg-2: var(--f-unless-light, oklch(0.754 0.023 81))
+      var(--f-unless-dark, oklch(0.48 0.021 59));
+    --f-fg-3: var(--f-unless-light, oklch(0.704 0.023 81))
+      var(--f-unless-dark, oklch(0.525 0.021 59));
+    --f-line: var(--f-unless-light, oklch(0.343 0.025 184))
+      var(--f-unless-dark, oklch(0.872 0.029 78));
+    --f-line-2: var(--f-unless-light, oklch(0.413 0.025 184))
+      var(--f-unless-dark, oklch(0.802 0.029 78));
+    --f-accent: var(--f-unless-light, oklch(0.803 0.057 186))
+      var(--f-unless-dark, oklch(0.497 0.055 186));
+    --f-accent-contrast: var(--f-unless-light, oklch(0.235 0.018 190))
+      var(--f-unless-dark, oklch(0.972 0.013 82));
+    --f-accent-deep: var(--f-unless-light, oklch(0.502 0.055 186))
+      var(--f-unless-dark, oklch(0.505 0.056 186));
+    --f-on-accent-deep: var(--f-unless-light, oklch(0.943 0.021 82))
+      var(--f-unless-dark, oklch(0.943 0.021 82));
+    --f-pigment-1: var(--f-unless-light, oklch(0.777 0.058 186))
+      var(--f-unless-dark, oklch(0.687 0.055 187));
+    --f-pigment-2: var(--f-unless-light, oklch(0.747 0.077 35))
+      var(--f-unless-dark, oklch(0.637 0.086 34));
+    --f-pigment-3: var(--f-unless-light, oklch(0.85 0.049 70))
+      var(--f-unless-dark, oklch(0.833 0.051 69));
+    --f-success: var(--f-unless-light, oklch(0.76 0.046 164))
+      var(--f-unless-dark, oklch(0.5 0.046 164));
+    --f-warning: var(--f-unless-light, oklch(0.78 0.085 80))
+      var(--f-unless-dark, oklch(0.52 0.085 80));
+    --f-danger: var(--f-unless-light, oklch(0.72 0.125 33))
+      var(--f-unless-dark, oklch(0.52 0.135 33));
+    --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+  }
+
+  /* Vermilion: Vermilion #B44C38, Golden Ochre #BD975A, Dark Umber #443831, Ivory #EAE0CC. */
+  :root[data-palette="vermilion"] {
+    --f-bg: var(--f-unless-light, oklch(0.225 0.013 51)) var(--f-unless-dark, oklch(0.909 0.029 85));
+    --f-bg-2: var(--f-unless-light, oklch(0.255 0.013 51))
+      var(--f-unless-dark, oklch(0.889 0.029 85));
+    --f-surface: var(--f-unless-light, oklch(0.265 0.017 51))
+      var(--f-unless-dark, oklch(0.945 0.021 86));
+    --f-fg: var(--f-unless-light, oklch(0.909 0.029 85)) var(--f-unless-dark, oklch(0.351 0.021 52));
+    --f-fg-2: var(--f-unless-light, oklch(0.75 0.03 80)) var(--f-unless-dark, oklch(0.482 0.026 58));
+    --f-fg-3: var(--f-unless-light, oklch(0.7 0.03 80)) var(--f-unless-dark, oklch(0.502 0.026 58));
+    --f-line: var(--f-unless-light, oklch(0.327 0.02 54)) var(--f-unless-dark, oklch(0.844 0.03 83));
+    --f-line-2: var(--f-unless-light, oklch(0.397 0.02 54))
+      var(--f-unless-dark, oklch(0.774 0.03 83));
+    --f-accent: var(--f-unless-light, oklch(0.72 0.125 34))
+      var(--f-unless-dark, oklch(0.498 0.135 33));
+    --f-accent-contrast: var(--f-unless-light, oklch(0.225 0.013 51))
+      var(--f-unless-dark, oklch(0.945 0.021 86));
+    --f-accent-deep: var(--f-unless-light, oklch(0.491 0.128 33))
+      var(--f-unless-dark, oklch(0.504 0.14 33));
+    --f-on-accent-deep: var(--f-unless-light, oklch(0.909 0.029 85))
+      var(--f-unless-dark, oklch(0.909 0.029 85));
+    --f-pigment-1: var(--f-unless-light, oklch(0.69 0.131 34))
+      var(--f-unless-dark, oklch(0.549 0.14 33));
+    --f-pigment-2: var(--f-unless-light, oklch(0.784 0.085 77))
+      var(--f-unless-dark, oklch(0.698 0.091 78));
+    --f-pigment-3: var(--f-unless-light, oklch(0.583 0.031 56))
+      var(--f-unless-dark, oklch(0.351 0.021 52));
+    --f-success: var(--f-unless-light, oklch(0.76 0.046 164))
+      var(--f-unless-dark, oklch(0.485 0.046 164));
+    --f-warning: var(--f-unless-light, oklch(0.78 0.085 80))
+      var(--f-unless-dark, oklch(0.495 0.085 80));
+    --f-danger: var(--f-unless-light, oklch(0.72 0.125 33))
+      var(--f-unless-dark, oklch(0.505 0.135 33));
+    --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+  }
+
+  /* Celadon: Slate Blue #718690, Pale Celadon #9AADA0, Sand #D5C2A0, Charcoal Brown #49433C. */
+  :root[data-palette="celadon"] {
+    --f-bg: var(--f-unless-light, oklch(0.237 0.007 67)) var(--f-unless-dark, oklch(0.924 0.025 83));
+    --f-bg-2: var(--f-unless-light, oklch(0.267 0.007 67))
+      var(--f-unless-dark, oklch(0.904 0.025 83));
+    --f-surface: var(--f-unless-light, oklch(0.276 0.009 67))
+      var(--f-unless-dark, oklch(0.957 0.016 83));
+    --f-fg: var(--f-unless-light, oklch(0.924 0.025 83)) var(--f-unless-dark, oklch(0.387 0.014 72));
+    --f-fg-2: var(--f-unless-light, oklch(0.748 0.022 79))
+      var(--f-unless-dark, oklch(0.493 0.018 74));
+    --f-fg-3: var(--f-unless-light, oklch(0.698 0.022 79))
+      var(--f-unless-dark, oklch(0.513 0.018 74));
+    --f-line: var(--f-unless-light, oklch(0.332 0.012 72))
+      var(--f-unless-dark, oklch(0.862 0.03 82));
+    --f-line-2: var(--f-unless-light, oklch(0.402 0.012 72))
+      var(--f-unless-dark, oklch(0.792 0.03 82));
+    --f-accent: var(--f-unless-light, oklch(0.802 0.024 228))
+      var(--f-unless-dark, oklch(0.488 0.032 230));
+    --f-accent-contrast: var(--f-unless-light, oklch(0.237 0.007 67))
+      var(--f-unless-dark, oklch(0.957 0.016 83));
+    --f-accent-deep: var(--f-unless-light, oklch(0.495 0.029 228))
+      var(--f-unless-dark, oklch(0.495 0.029 228));
+    --f-on-accent-deep: var(--f-unless-light, oklch(0.924 0.025 83))
+      var(--f-unless-dark, oklch(0.924 0.025 83));
+    --f-pigment-1: var(--f-unless-light, oklch(0.767 0.026 229))
+      var(--f-unless-dark, oklch(0.607 0.029 228));
+    --f-pigment-2: var(--f-unless-light, oklch(0.808 0.027 156))
+      var(--f-unless-dark, oklch(0.729 0.028 156));
+    --f-pigment-3: var(--f-unless-light, oklch(0.798 0.051 84))
+      var(--f-unless-dark, oklch(0.821 0.05 82));
+    --f-success: var(--f-unless-light, oklch(0.76 0.046 164))
+      var(--f-unless-dark, oklch(0.48 0.046 164));
+    --f-warning: var(--f-unless-light, oklch(0.78 0.085 80))
+      var(--f-unless-dark, oklch(0.49 0.085 80));
+    --f-danger: var(--f-unless-light, oklch(0.72 0.125 33))
+      var(--f-unless-dark, oklch(0.5 0.135 33));
+    --f-info: var(--f-unless-light, oklch(0.74 0.067 241))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+  }
+
+  :root[data-palette="azurite"] .f-hero {
+    --f-accent-deep: var(--f-unless-light, oklch(0.454 0.067 241))
+      var(--f-unless-dark, oklch(0.454 0.067 241));
+    --f-on-accent-deep: oklch(0.91 0.026 82);
+  }
+
+  :root[data-palette="malachite"] .f-hero {
+    --f-accent-deep: var(--f-unless-light, oklch(0.5 0.042 165))
+      var(--f-unless-dark, oklch(0.5 0.042 165));
+    --f-on-accent-deep: oklch(0.936 0.02 85);
+  }
+
+  :root[data-palette="turquoise"] .f-hero {
+    --f-accent-deep: var(--f-unless-light, oklch(0.502 0.055 186))
+      var(--f-unless-dark, oklch(0.505 0.056 186));
+    --f-on-accent-deep: oklch(0.943 0.021 82);
+  }
+
+  :root[data-palette="vermilion"] .f-hero {
+    --f-accent-deep: var(--f-unless-light, oklch(0.491 0.128 33))
+      var(--f-unless-dark, oklch(0.504 0.14 33));
+    --f-on-accent-deep: oklch(0.909 0.029 85);
+  }
+
+  :root[data-palette="celadon"] .f-hero {
+    --f-accent-deep: var(--f-unless-light, oklch(0.495 0.029 228))
+      var(--f-unless-dark, oklch(0.495 0.029 228));
+    --f-on-accent-deep: oklch(0.924 0.025 83);
+  }
+
+  /* With relative colors, the hero's fill takes its hue from the nearest --f-accent, so a part of
+     the page with its own accent still gets a hero in that accent. The lightness and chroma stay the
+     palette's, unclamped. */
+  @supports (color: oklch(from red 0.42 c h)) {
+    :root[data-palette="azurite"] .f-hero {
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.454 0.067 h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.454 0.067 h));
+    }
+
+    :root[data-palette="malachite"] .f-hero {
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.5 0.042 h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.5 0.042 h));
+    }
+
+    :root[data-palette="turquoise"] .f-hero {
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.502 0.055 h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.505 0.056 h));
+    }
+
+    :root[data-palette="vermilion"] .f-hero {
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.491 0.128 h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.504 0.14 h));
+    }
+
+    :root[data-palette="celadon"] .f-hero {
+      --f-accent-deep: var(--f-unless-light, oklch(from var(--f-accent) 0.495 0.029 h))
+        var(--f-unless-dark, oklch(from var(--f-accent) 0.495 0.029 h));
+    }
   }
 }
 

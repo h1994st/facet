@@ -170,3 +170,42 @@ def test_landing_credits_its_inspiration_and_is_listed(page_factory, site_url):
     assert page.locator('.site-credit a[href="https://mldangelo.com/"]').count() == 1
     page.goto(f"{site_url}/layouts/index.html")
     assert page.locator('a.lx-item[href="landing.html"]').count() == 1
+
+
+@pytest.mark.parametrize("theme", ["dark", "light"])
+@pytest.mark.parametrize("palette", ["azurite", "vermilion"])
+def test_card_uses_the_palette_deep_color(page_factory, site_url, palette, theme):
+    page = page_factory(theme=theme, palette=palette)
+    page.goto(f"{site_url}/{PAGE}")
+    fill = page.evaluate("getComputedStyle(document.querySelector('.f-hero')).backgroundColor")
+    assert oklch(fill)[1] > 0.06  # not the clamped default
+    for sel in (".f-hero__title", ".f-hero__lead"):
+        assert contrast(page, sel, ".f-hero") >= 4.5, sel
+
+
+def test_card_follows_a_subtree_accent_in_a_palette(page_factory, site_url):
+    page = page_factory(palette="vermilion")
+    page.goto(f"{site_url}/{PAGE}")
+    page.evaluate(
+        "document.querySelector('.f-hero').parentElement.style"
+        ".setProperty('--f-accent', 'oklch(0.76 0.06 255)')"
+    )
+    fill = page.evaluate("getComputedStyle(document.querySelector('.f-hero')).backgroundColor")
+    assert oklch(fill)[2] == pytest.approx(255)
+    # The ink stays the palette's warm paper, which reads on any fill at the palette's lightness.
+    assert contrast(page, ".f-hero__title", ".f-hero") >= 4.5
+
+
+def test_palette_survives_without_relative_colors(page_factory, site_url):
+    page = page_factory(theme="light", palette="malachite")
+
+    def no_relative_colors(route):
+        css = route.fetch().text().replace("oklch(from", "nope(from")
+        route.fulfill(body=css, content_type="text/css")
+
+    page.route("**/dist/facet.css", no_relative_colors)
+    page.goto(f"{site_url}/{PAGE}")
+    bg = page.evaluate("getComputedStyle(document.body).backgroundColor")
+    assert oklch(bg)[2] == pytest.approx(85, abs=5)  # the malachite paper, warm
+    for sel in (".f-hero__title", ".f-hero__lead"):
+        assert contrast(page, sel, ".f-hero") >= 4.5, sel
