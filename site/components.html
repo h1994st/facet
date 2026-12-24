@@ -6,8 +6,8 @@
     <title data-zh="组件 · facet">Components · facet</title>
     <meta
       name="description"
-      content="facet's components with markup: nav, buttons, chips, segmented control, inputs, select, cards, charts, code, diffs, alerts, sheet, table of contents, footer."
-      data-zh="facet 的组件和它们的标记：导航、按钮、标签、分段控件、输入框、下拉选择、卡片、图表、代码、代码差异、提示、弹出面板、目录和页脚。"
+      content="Components with markup: nav, buttons, chips, segmented control, inputs, select, cards, charts, code, diffs, alerts, sheet, table of contents, trace, footer."
+      data-zh="facet 的组件和它们的标记：导航、按钮、标签、分段控件、输入框、下拉选择、卡片、图表、代码、代码差异、提示、弹出面板、目录、内存追踪和页脚。"
     />
     <script src="site.js"></script>
     <link rel="stylesheet" href="dist/facet.css" />
@@ -1869,6 +1869,193 @@
   &lt;img data-f-variant="look:modern" src="modern.jpg" alt="…" /&gt;
   &lt;img data-f-variant="look:classic" hidden src="classic.jpg" alt="…" /&gt;
 &lt;/div&gt;</pre>
+        </details>
+      </section>
+
+      <section id="trace">
+        <h2 data-zh="内存追踪">Trace</h2>
+        <p
+          data-zh="逐步展示内存（或任何带标签的数值表）怎样变化。<code>trace.js</code> 用 JSON 生成播放器：<code>data-f-trace</code> 写数据文件的地址，留空则读取元素里的 JSON 脚本。每一步只写它改变的行。数据格式见 <code>trace.js</code> 开头的注释。元素至少 50rem 宽时分两栏，所以在页面网格里请加上 <code>.f-wide</code>。"
+        >
+          How memory, or any table of labeled values, changes step by step.
+          <code>trace.js</code> builds the player from JSON: <code>data-f-trace</code> is the data
+          file's URL, or empty to read a JSON script inside the element. Each step lists only the
+          rows it changes. The comment at the top of <code>trace.js</code> describes the format. It
+          takes two columns from 50rem up, so give it <code>.f-wide</code> in a page grid.
+        </p>
+        <!-- The sample's data is in English, so its buttons are too. -->
+        <div class="f-trace" id="demo-trace" data-f-trace lang="en">
+          <p>This step-by-step trace needs JavaScript.</p>
+          <script type="application/json">
+            {
+              "chainLabel": "The list, from head",
+              "legend": [
+                ["write", "just written"],
+                ["read", "read"],
+                ["mark", "still linked"]
+              ],
+              "tagTones": {
+                "cursor": "warning"
+              },
+              "sections": [
+                {
+                  "title": "Globals",
+                  "rows": [
+                    {
+                      "key": "head",
+                      "label": "0x1000",
+                      "value": "0x2000",
+                      "note": "<b>head</b> → A"
+                    }
+                  ]
+                },
+                {
+                  "title": "Nodes",
+                  "rows": [
+                    {
+                      "key": "a",
+                      "label": "0x2000",
+                      "value": "0x2010",
+                      "note": "<b>A.next</b> → B"
+                    },
+                    {
+                      "key": "b",
+                      "label": "0x2010",
+                      "value": "0x2020",
+                      "note": "<b>B.next</b> → C"
+                    },
+                    {
+                      "key": "c",
+                      "label": "0x2020",
+                      "value": "0x0000",
+                      "note": "<b>C.next</b>, the end"
+                    },
+                    {
+                      "key": "d",
+                      "label": "0x2030",
+                      "note": "not used yet"
+                    }
+                  ]
+                }
+              ],
+              "phases": [
+                {
+                  "label": "Find",
+                  "tone": "info",
+                  "steps": [
+                    {
+                      "label": "start",
+                      "title": "Three nodes in a list",
+                      "body": "Each node holds the address of the next one.",
+                      "chain": [
+                        {
+                          "label": "A",
+                          "sub": "0x2000"
+                        },
+                        {
+                          "label": "B",
+                          "sub": "0x2010"
+                        },
+                        {
+                          "label": "C",
+                          "sub": "0x2020"
+                        },
+                        {
+                          "label": "end",
+                          "style": "plain"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "walk",
+                      "title": "Walk to the node before B",
+                      "code": "while (<b>cur-&gt;next != b</b>) cur = cur-&gt;next;",
+                      "values": [["cur", "0x2000", true]],
+                      "body": "The cursor stops at A, whose next is B.",
+                      "read": ["head", "a"],
+                      "tags": {
+                        "a": "cursor"
+                      },
+                      "chain": [
+                        {
+                          "label": "A",
+                          "sub": "0x2000",
+                          "tone": "success"
+                        },
+                        {
+                          "label": "B",
+                          "sub": "0x2010"
+                        },
+                        {
+                          "label": "C",
+                          "sub": "0x2020"
+                        },
+                        {
+                          "label": "end",
+                          "style": "plain"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "Unlink",
+                  "tone": "danger",
+                  "steps": [
+                    {
+                      "label": "unlink",
+                      "title": "A now points past B",
+                      "code": "cur-&gt;next = b-&gt;next;",
+                      "body": "One write takes B out of the list.",
+                      "note": "B still points at C, but nothing points at B.",
+                      "set": {
+                        "a": ["0x2020", "<b>A.next</b> → C"]
+                      },
+                      "dim": ["b"],
+                      "tags": {
+                        "a": "cursor"
+                      },
+                      "chain": [
+                        {
+                          "label": "A",
+                          "sub": "0x2000"
+                        },
+                        {
+                          "label": "C",
+                          "sub": "0x2020"
+                        },
+                        {
+                          "label": "end",
+                          "style": "plain"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          </script>
+        </div>
+        <details class="site-markup">
+          <summary data-zh="标记">Markup</summary>
+          <pre class="f-code">
+&lt;div class="f-trace f-wide" data-f-trace="trace.json"&gt;
+  &lt;p&gt;This step-by-step trace needs JavaScript.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- trace.json --&gt;
+{
+  "sections": [
+    { "title": "Nodes", "rows": [{ "key": "a", "label": "0x2000", "value": "0x2010" }] }
+  ],
+  "phases": [
+    {
+      "label": "Unlink",
+      "tone": "danger",
+      "steps": [{ "title": "A now points past B", "set": { "a": ["0x2020", "A.next → C"] } }]
+    }
+  ]
+}</pre>
         </details>
       </section>
     </main>
