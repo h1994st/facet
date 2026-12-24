@@ -134,7 +134,7 @@ function mount(root, data) {
   for (const phase of data.phases) {
     const group = el("div", "f-trace__phase");
     if (phase.tone) group.dataset.tone = phase.tone;
-    group.style.flexGrow = phase.steps.length;
+    group.style.setProperty("--_steps", phase.steps.length);
     const list = el("div", "f-trace__dots");
     for (const step of phase.steps) {
       const i = dots.length;

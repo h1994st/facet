@@ -94,6 +94,17 @@ def test_a_url_loads_the_data_and_chinese_gets_chinese_buttons(page_factory, sit
     no_hscroll(page)
 
 
+def test_a_long_phase_wraps_its_buttons_on_phones(page_factory, site_url):
+    page = open_page(page_factory(width=390), site_url)
+    steps = [{"title": f"Step {i}"} for i in range(40)]
+    add_trace(page, data={**DATA, "phases": [{"label": "Long", "steps": steps}]})
+    page.wait_for_selector("#extra .f-trace__stage")
+    root = page.locator("#extra").bounding_box()
+    for box in (d.bounding_box() for d in page.locator("#extra .f-trace__dot").all()):
+        assert box["width"] >= 20 and box["x"] + box["width"] <= root["x"] + root["width"] + 0.5
+    no_hscroll(page)
+
+
 @pytest.mark.parametrize(
     "attr, data",
     [

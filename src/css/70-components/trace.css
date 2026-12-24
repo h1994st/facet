@@ -174,12 +174,16 @@
     margin-top: var(--f-space-3);
   }
 
+  /* Room for one row of its buttons: phases wrap as a whole first, and only a phase longer than
+     the line wraps its own buttons. */
   .f-trace__phase {
-    flex: 1 1 0;
+    flex: var(--_steps) 1 calc(var(--_steps) * (1.25rem + 3px));
+    min-width: 0;
   }
 
   .f-trace__dots {
     display: flex;
+    flex-wrap: wrap;
     gap: 3px;
   }
 
