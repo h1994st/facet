@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.12](https://github.com/h1994st/facet/compare/v0.1.11...v0.1.12) (2026-12-24)
+
+
+### Features
+
+* add a step-by-step memory trace ([#41](https://github.com/h1994st/facet/issues/41)) ([9b19bf6](https://github.com/h1994st/facet/commit/9b19bf6360ea4492b7dbece9692e63d06bb9329c))
+
 ## [0.1.11](https://github.com/h1994st/facet/compare/v0.1.10...v0.1.11) (2026-12-16)
 
 
