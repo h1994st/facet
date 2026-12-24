@@ -17,6 +17,7 @@ import * as typewriter from "./typewriter.js";
 import * as variants from "./variants.js";
 import * as chart from "./chart.js";
 import * as select from "./select.js";
+import * as trace from "./trace.js";
 
 const modules = {
   analytics,
@@ -32,6 +33,7 @@ const modules = {
   variants,
   chart,
   select,
+  trace,
 };
 
 // Initializes every module under root. One module that throws is reported and skipped, so the
